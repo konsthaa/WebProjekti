@@ -105,6 +105,7 @@ function MenuPage({addToCart}) {
                           <button
                             type="button"
                             onClick={() => addToCart(product)}
+                            className="cursor-pointer underline-offset-4 hover:font-bold hover:underline"
                           >
                             Add to cart
                           </button>
