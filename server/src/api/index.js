@@ -2,6 +2,7 @@ import express from 'express';
 import productRouter from './routes/product-router.js';
 import orderRouter from './routes/order-router.js';
 import lunchMenuRouter from './routes/lunch-menu-router.js';
+import openingHoursRouter from './routes/opening-hours-router.js';
 
 const router = express.Router();
 
@@ -13,5 +14,6 @@ router.get('/health', (req, res) => {
 router.use('/products', productRouter);
 router.use('/orders', orderRouter);
 router.use('/lunch-menu', lunchMenuRouter);
+router.use('/opening-hours', openingHoursRouter);
 
 export default router;
