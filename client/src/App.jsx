@@ -4,6 +4,7 @@ import Header from './components/Header';
 import LunchMenu from './components/LunchMenu';
 import MenuPage from './views/MenuPage';
 import CartView from './views/CartView';
+import RestaurantInfoPage from './views/RestaurantInfoPage';
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -65,14 +66,15 @@ function App() {
             <MenuPage cart={cart} setCart={setCart} addToCart={addToCart} />
           }
         />
-        <Route
-          path="/lunch-menu"
-          element={<LunchMenu />}
-        />
-        <Route
-          path="/lunch-menu/"
-          element={<LunchMenu />}
-        />
+        <Route path="/lunch-menu"
+          element={<LunchMenu />} />
+
+        <Route path="/lunch-menu/"
+          element={<LunchMenu />} />
+
+        <Route path="/restaurant"
+          element={<RestaurantInfoPage />} />
+
         <Route
           path="/cart"
           element={
