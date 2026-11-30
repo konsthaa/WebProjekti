@@ -3,6 +3,7 @@ import productRouter from './routes/product-router.js';
 import orderRouter from './routes/order-router.js';
 import lunchMenuRouter from './routes/lunch-menu-router.js';
 import openingHoursRouter from './routes/opening-hours-router.js';
+import addressRouter from './routes/address-router.js';
 
 const router = express.Router();
 
@@ -15,5 +16,6 @@ router.use('/products', productRouter);
 router.use('/orders', orderRouter);
 router.use('/lunch-menu', lunchMenuRouter);
 router.use('/opening-hours', openingHoursRouter);
+router.use('/addresses', addressRouter);
 
 export default router;
