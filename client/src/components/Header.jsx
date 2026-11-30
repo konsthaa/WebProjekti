@@ -16,9 +16,10 @@ function Header({cartCount = 0}) {
           RaffiAla
         </Link>
 
-        <Link to="/restaurant">Info</Link>
-
         <nav aria-label="Päänavigaatio" className="flex gap-5">
+          <Link className={headerLinkClass} to="/restaurant">
+            Info
+          </Link>
           <Link className={headerLinkClass} to="/#menu">
             Menu
           </Link>
