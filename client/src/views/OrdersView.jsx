@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-import {Link} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
 import {fetchData} from '../utils/fetchData';
 
@@ -10,6 +9,7 @@ const ORDER_STATUSES = [
   'Ready-to-pickup',
   'Completed',
 ];
+const ORDER_POLL_INTERVAL_MS = 30_000;
 
 function parseOrderDetail(orderDetail) {
   if (typeof orderDetail !== 'string') return orderDetail;
@@ -68,6 +68,11 @@ function OrdersView() {
   const [statusDrafts, setStatusDrafts] = useState({});
   const [savingOrderId, setSavingOrderId] = useState(null);
   const [updateError, setUpdateError] = useState('');
+  const [refreshError, setRefreshError] = useState('');
+  const [autoUpdate, setAutoUpdate] = useState(true);
+  const [refreshCountdown, setRefreshCountdown] = useState(
+    ORDER_POLL_INTERVAL_MS / 1000,
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -106,6 +111,7 @@ function OrdersView() {
     async function loadOrders() {
       setLoading(true);
       setError('');
+      setRefreshError('');
 
       try {
         const {data: profile, error: profileError} = await supabase
@@ -150,6 +156,85 @@ function OrdersView() {
       cancelled = true;
     };
   }, [session, sessionLoaded]);
+
+  useEffect(() => {
+    if (!sessionLoaded || !session?.user || loading) return undefined;
+
+    let cancelled = false;
+    let refreshing = false;
+    let pollTimeoutId;
+    let countdownIntervalId;
+    let nextRefreshAt = Date.now() + ORDER_POLL_INTERVAL_MS;
+
+    function updateCountdown() {
+      setRefreshCountdown(
+        Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000)),
+      );
+    }
+
+    function scheduleNextRefresh() {
+      if (!autoUpdate || cancelled) return;
+      window.clearTimeout(pollTimeoutId);
+      nextRefreshAt = Date.now() + ORDER_POLL_INTERVAL_MS;
+      updateCountdown();
+      pollTimeoutId = window.setTimeout(
+        refreshOrders,
+        ORDER_POLL_INTERVAL_MS,
+      );
+    }
+
+    async function refreshOrders() {
+      if (cancelled || refreshing) return;
+      if (document.visibilityState !== 'visible') {
+        if (autoUpdate) scheduleNextRefresh();
+        return;
+      }
+
+      refreshing = true;
+
+      try {
+        const result = await fetchData(
+          isAdmin ? '/api/v1/orders/admin' : '/api/v1/orders',
+          {
+            headers: {
+              Authorization: `Bearer ${session.access_token}`,
+            },
+          },
+        );
+
+        if (!cancelled) {
+          setOrders(result);
+          setError('');
+          setRefreshError('');
+        }
+      } catch (refreshFailure) {
+        if (!cancelled) {
+          setRefreshError(
+            refreshFailure instanceof Error
+              ? refreshFailure.message
+              : 'Could not refresh orders',
+          );
+        }
+      } finally {
+        refreshing = false;
+        if (autoUpdate) scheduleNextRefresh();
+      }
+    }
+
+    document.addEventListener('visibilitychange', refreshOrders);
+
+    if (autoUpdate) {
+      countdownIntervalId = window.setInterval(updateCountdown, 1000);
+      scheduleNextRefresh();
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(pollTimeoutId);
+      if (countdownIntervalId) window.clearInterval(countdownIntervalId);
+      document.removeEventListener('visibilitychange', refreshOrders);
+    };
+  }, [autoUpdate, isAdmin, loading, session, sessionLoaded]);
 
   async function updateOrderStatus(orderId, status) {
     setSavingOrderId(orderId);
@@ -220,11 +305,28 @@ function OrdersView() {
     <main className="mx-auto max-w-3xl p-6">
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Orders</h1>
-        <Link to="/" className="text-sm underline">
-          Back to menu
-        </Link>
+        <div className="flex flex-col items-end gap-1">
+          <p className="text-sm text-stone-600">
+            {autoUpdate
+              ? `Refreshes in: ${refreshCountdown}s`
+              : 'Auto-update off'}
+          </p>
+          <label className="flex items-center gap-2 text-sm text-stone-700">
+            <input
+              type="checkbox"
+              checked={autoUpdate}
+              onChange={(event) => setAutoUpdate(event.target.checked)}
+            />
+            Auto-update
+          </label>
+        </div>
       </div>
 
+      {refreshError && (
+        <p role="alert" className="mb-4 text-red-700">
+          Could not refresh orders: {refreshError}
+        </p>
+      )}
       {error ? (
         <p role="alert" className="text-red-700">
           Could not load orders: {error}
