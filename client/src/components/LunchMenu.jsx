@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-import {Link} from 'react-router-dom';
 import {fetchData} from '../utils/fetchData';
 import AdminLunchMenu from './AdminLunchMenu';
 
@@ -62,9 +61,6 @@ function LunchMenu() {
 
   return (
     <main>
-      <p>
-        <Link to="/">Back to home</Link>
-      </p>
       <h2>Lunch menu</h2>
       <AdminLunchMenu
         items={items}

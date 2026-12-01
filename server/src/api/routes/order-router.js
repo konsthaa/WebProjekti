@@ -14,11 +14,12 @@ const orderRouter = express.Router();
 
 // must match the orders_status_check constraint in the database
 const ORDER_STATUSES = [
-  'pending',
-  'preparing',
-  'ready',
-  'completed',
-  'cancelled',
+  'Pending',
+  'Accepted',
+  'Delivering',
+  'Ready-to-pickup',
+  'Completed',
+  'Cancelled',
 ];
 
 const validateNewOrder = [

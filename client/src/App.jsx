@@ -5,6 +5,7 @@ import LunchMenu from './components/LunchMenu';
 import MenuPage from './views/MenuPage';
 import CartView from './views/CartView';
 import RestaurantInfoPage from './views/RestaurantInfoPage';
+import OrdersView from './views/OrdersView';
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -86,6 +87,7 @@ function App() {
             />
           }
         />
+        <Route path="/orders" element={<OrdersView />} />
       </Routes>
     </div>
   );

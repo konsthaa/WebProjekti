@@ -1,22 +1,8 @@
 -- dev-schema-original.sql
--- Runnable copy of the ORIGINAL production structure (before any fixes), for a
--- fresh and empty Supabase DEV project. Use it to rehearse
--- migrations/001-fix-orders-and-users.sql before touching production.
---
--- How to use: Supabase dashboard -> SQL Editor -> New query -> paste -> Run.
--- Then run the checks and the migration (first with rollback; at the end).
---
--- Known weak spots are kept on purpose so the migration has something to fix:
---   * ORDERS.order_status is bigint
---   * USERS/ADDRESSES/PRODUCTS columns default to the text 'NOT NULL'
---   * USERS.role is unrestricted, USERS.auth_user_id may be NULL
---
--- No Row Level Security (not enabled in the dev project). Fine for testing,
--- not for production.
---
--- Auth users cannot be copied between projects. To get USERS/ORDERS rows
--- for testing: register through the app (or Authentication -> Users -> Add
--- user), then run the optional block at the bottom.
+-- Original production structure (before migrations) for an empty DEV project,
+-- so migrations can be rehearsed. Run in SQL Editor, then the migrations in order.
+-- No RLS: for testing only. Auth users are not copied; create one in
+-- Authentication and run the optional block at the bottom.
 
 begin;
 
@@ -94,7 +80,7 @@ values
   ('Salmon soup', 10.50, 'Soup', false, true, false, current_date + 1),
   ('Lentil stew', 10.90, 'Main', true, true, true, current_date + 1);
 
--- day_of_week: 1 = Monday ... 7 = Sunday
+-- 1 = Monday ... 7 = Sunday
 insert into public."RESTAURANT" (day_of_week, "open", "close", is_closed)
 values
   (1, '10:00', '21:00', false),
@@ -106,8 +92,7 @@ values
   (7, '12:00', '18:00', true);
 
 -- ----------------------------------------------------------------- grants
--- The dev project was created without "Grant API access to new tables
--- automatically", so give the API roles access to the tables above.
+-- API access (dev project has no automatic grants)
 grant usage on schema public to anon, authenticated, service_role;
 grant all on all tables in schema public to anon, authenticated, service_role;
 grant all on all sequences in schema public to anon, authenticated, service_role;
@@ -115,10 +100,8 @@ grant all on all sequences in schema public to anon, authenticated, service_role
 commit;
 
 -- ------------------------------------------------------------------------
--- OPTIONAL, run separately after you have created a user in Authentication.
--- Gives you a USERS row, an admin role and two orders with old-style numeric
--- statuses, so you can see what the migration does to them.
--- Replace the email first.
+-- OPTIONAL: after creating an auth user. Adds an admin USERS row and two
+-- orders with numeric statuses (replace the email first).
 --
 -- insert into public."USERS" (username, email, name, role, auth_user_id)
 -- select 'admin', email, 'Admin', 'admin', id
