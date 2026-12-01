@@ -1,15 +1,21 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-brand: #1f6f50;
   --color-brand-dark: #16523b;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
     line-height: 1.5;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-red-900);
   }
 }
 
@@ -23,4 +29,3 @@
     background-color: var(--color-brand-dark);
   }
 }
-
