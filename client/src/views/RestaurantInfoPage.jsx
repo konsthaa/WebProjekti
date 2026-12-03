@@ -45,15 +45,15 @@ function RestaurantInfoPage() {
 
   return (
     <main className="space-y-8">
-      <section className="border-b border-stone-200 pb-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-brand">
+      <section className="border-b border-ink/15 pb-6">
+        <p className="text-sm font-semibold uppercase tracking-wider text-ink/80">
           RaffiAla
         </p>
-        <h1 className="mt-2 text-3xl font-bold text-stone-900">About us</h1>
+        <h1 className="mt-2 text-3xl font-bold text-ink">About us</h1>
       </section>
 
       {loading && (
-        <p className="rounded-lg border border-stone-200 p-4 text-stone-600">
+        <p className="rounded-lg border border-ink/15 p-4 text-ink/70">
           Loading opening hours…
         </p>
       )}
@@ -61,30 +61,30 @@ function RestaurantInfoPage() {
       {errorMsg && (
         <p
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
+          className="rounded-lg border border-red-300 bg-red-950/40 p-4 text-red-200"
         >
           {errorMsg}
         </p>
       )}
 
       {!loading && !errorMsg && (
-        <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-xl font-bold text-stone-900">
+        <section className="rounded-xl border border-ink/15 bg-surface p-6 shadow-sm">
+          <h2 className="mb-4 text-xl font-bold text-accent">
             Opening hours
           </h2>
 
-          <div className="divide-y divide-stone-100">
+          <div className="divide-y divide-ink/10">
             {openingHours.map((day) => (
               <div
                 key={day.id}
                 className="flex items-center justify-between gap-4 py-3"
               >
-                <strong className="text-stone-800">
+                <strong className="text-ink">
                   {weekdays[day.day_of_week - 1]}
                 </strong>
 
                 <span
-                  className={day.is_closed ? 'text-red-700' : 'text-stone-700'}
+                  className={day.is_closed ? 'text-red-300' : 'text-ink/80'}
                 >
                   {day.is_closed
                     ? 'Closed'
@@ -96,22 +96,22 @@ function RestaurantInfoPage() {
         </section>
       )}
 
-      <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 text-xl font-bold text-stone-900">Contact</h2>
+      <section className="rounded-xl border border-ink/15 bg-surface p-6 shadow-sm">
+        <h2 className="mb-4 text-xl font-bold text-accent">Contact</h2>
 
-        <address className="space-y-2 not-italic text-stone-700">
+        <address className="space-y-2 not-italic text-ink/80">
           <p>Leiritie 6, 01600 Vantaa</p>
 
           <a
             href="tel:+358406874365"
-            className="block text-brand underline-offset-4 hover:underline"
+            className="block text-ink underline-offset-4 hover:underline"
           >
             040 687 4365
           </a>
 
           <a
             href="mailto:raffiala@restaurant.com"
-            className="block text-brand underline-offset-4 hover:underline"
+            className="block text-ink underline-offset-4 hover:underline"
           >
             raffiala@restaurant.com
           </a>

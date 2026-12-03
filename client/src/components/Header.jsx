@@ -6,7 +6,7 @@ import {supabase} from '../lib/supabaseClient';
 function Header({cartCount = 0}) {
   const [session, setSession] = useState(null);
   const headerLinkClass =
-    'underline-offset-4 hover:underline focus-visible:underline';
+    'text-ink/90 underline-offset-4 hover:text-ink hover:underline focus-visible:underline';
 
   useEffect(() => {
     let mounted = true;
@@ -30,12 +30,12 @@ function Header({cartCount = 0}) {
   }, []);
 
   return (
-    <header className="w-full bg-white border-b border-stone-200 shadow-xs mb-8">
+    <header className="mb-8 w-full border-b border-ink/15 bg-surface shadow-xs">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:flex-nowrap md:px-6">
         <Link
           to="/"
           aria-label="Bistro Liekki etusivu"
-          className="text-lg font-bold text-red-800 hover:text-red-900 transition-colors whitespace-nowrap"
+          className="whitespace-nowrap text-lg font-bold text-ink transition-colors hover:text-ink/80"
         >
           RaffiAla
         </Link>
@@ -48,10 +48,10 @@ function Header({cartCount = 0}) {
             Menu
           </Link>
           <Link className={headerLinkClass} to="/lunch-menu">
-            Lounasmenu
+            Lunch menu
           </Link>
           <Link className={headerLinkClass} to="/cart">
-            {cartCount > 0 ? `Ostoskori (${cartCount})` : 'Ostoskori'}
+            {cartCount > 0 ? `Cart (${cartCount})` : 'Cart'}
           </Link>
           {session?.user && (
             <Link className={headerLinkClass} to="/orders">
