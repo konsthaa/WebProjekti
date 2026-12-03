@@ -37,6 +37,9 @@ const postOrder = async (req, res, next) => {
   if (products.length !== productIds.length) {
     return next(httpError(400, 'One or more products do not exist'));
   }
+  if (products.some((product) => !product.active)) {
+    return next(httpError(409, 'One or more products are no longer available'));
+  }
   const productsById = new Map(products.map((p) => [p.product_id, p]));
 
   let totalCents = 0;

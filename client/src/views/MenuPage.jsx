@@ -1,10 +1,12 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
+import AdminProducts from '../components/AdminProducts';
 
 function MenuPage({addToCart}) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -13,7 +15,10 @@ function MenuPage({addToCart}) {
       try {
         const result = await fetchData('/api/v1/products');
 
-        if (!cancelled) setProducts(result);
+        if (!cancelled) {
+          setProducts(result);
+          setErrorMsg(null);
+        }
       } catch (error) {
         if (!cancelled) {
           setErrorMsg(
@@ -30,7 +35,7 @@ function MenuPage({addToCart}) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshKey]);
 
   const groupedProducts = products.reduce((groups, product) => {
     const category = product.category || 'Other';
@@ -41,11 +46,12 @@ function MenuPage({addToCart}) {
 
   return (
     <main>
+      <AdminProducts onChanged={() => setRefreshKey((current) => current + 1)} />
       <section id="menu">
         {loading ? (
           <p>Loading menu...</p>
         ) : errorMsg ? (
-          <p role="alert" style={{color: 'red'}}>
+          <p role="alert" className="text-red-300">
             Error: {errorMsg}
           </p>
         ) : products.length === 0 ? (
@@ -63,7 +69,8 @@ function MenuPage({addToCart}) {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '1rem',
-                        border: '1px solid #900',
+                        border: '1px solid rgba(251, 246, 238, 0.18)',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '8px',
                         padding: '1.25rem',
                         marginBottom: '1rem',
@@ -85,14 +92,19 @@ function MenuPage({addToCart}) {
                           </strong>
                         </div>
 
-                        <p style={{margin: '0.5rem 0', color: 'black'}}>
+                        <p
+                          style={{
+                            margin: '0.5rem 0',
+                            color: 'var(--color-ink)',
+                          }}
+                        >
                           {product.description}
                         </p>
 
                         <div
                           style={{
                             fontSize: '0.9rem',
-                            color: '#555',
+                            color: 'rgba(251, 246, 238, 0.72)',
                             marginTop: '0.75rem',
                           }}
                         >
@@ -105,6 +117,7 @@ function MenuPage({addToCart}) {
                           <button
                             type="button"
                             onClick={() => addToCart(product)}
+                            className="cursor-pointer underline-offset-4 hover:font-bold hover:underline"
                           >
                             Add to cart
                           </button>

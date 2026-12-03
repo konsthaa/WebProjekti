@@ -43,19 +43,19 @@ const CartView = ({
   if (cart.length === 0) {
     return (
       <div className="mx-auto max-w-2xl p-6 text-center">
-        <h1 className="mb-4 text-2xl font-bold">Ostoskori</h1>
+        <h1 className="mb-4 text-2xl font-bold">Cart</h1>
         {statusMessage && (
           <p
             className={`mb-4 font-medium ${
-              isError ? 'text-red-600' : 'text-green-700'
+              isError ? 'text-red-300' : 'text-emerald-300'
             }`}
           >
             {statusMessage}
           </p>
         )}
-        <p className="mb-6 text-gray-600">Ostoskorisi on tyhjä.</p>
+        <p className="mb-6 text-ink/70">Your cart is empty.</p>
         <Link to="/" className="btn-primary">
-          Siirry ruokalistaan
+          Back to menu
         </Link>
       </div>
     );
@@ -64,13 +64,13 @@ const CartView = ({
   return (
     <div className="mx-auto max-w-2xl p-6">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Ostoskori</h1>
+        <h1 className="text-2xl font-bold">Cart</h1>
         <Link to="/" className="text-sm underline">
-          ← Jatka valintaa
+          ← Add more items
         </Link>
       </div>
 
-      <ul className="divide-y divide-gray-200 border-y border-gray-200">
+      <ul className="divide-y divide-ink/15 border-y border-ink/15">
         {cart.map((item) => (
           <li
             key={item.product.product_id}
@@ -78,8 +78,8 @@ const CartView = ({
           >
             <div>
               <p className="font-medium">{item.product.name}</p>
-              <p className="text-sm text-gray-500">
-                {Number(item.product.price).toFixed(2)} € / kpl
+              <p className="text-sm text-ink/70">
+                {Number(item.product.price).toFixed(2)} € / pcs
               </p>
             </div>
 
@@ -106,9 +106,9 @@ const CartView = ({
               <button
                 type="button"
                 onClick={() => removeFromCart(item.product.product_id)}
-                className="ml-2 text-sm text-red-600 hover:underline"
+                className="ml-2 text-sm text-red-300 hover:underline"
               >
-                Poista
+                Remove
               </button>
             </div>
           </li>
@@ -116,14 +116,14 @@ const CartView = ({
       </ul>
 
       <div className="mt-6 flex items-center justify-between text-lg font-bold">
-        <span>Yhteensä</span>
+        <span>Total</span>
         <span>{totalPrice.toFixed(2)} €</span>
       </div>
 
       {statusMessage && (
         <p
           className={`mt-4 text-sm ${
-            isError ? 'text-red-600' : 'text-green-700'
+            isError ? 'text-red-300' : 'text-emerald-300'
           }`}
         >
           {statusMessage}
@@ -136,7 +136,7 @@ const CartView = ({
         disabled={loading}
         className="btn-primary mt-6 w-full"
       >
-        {loading ? 'Lähetetään tilausta...' : 'Place order'}
+        {loading ? 'Placing order...' : 'Place order'}
       </button>
     </div>
   );

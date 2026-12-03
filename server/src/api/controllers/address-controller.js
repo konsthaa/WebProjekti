@@ -1,8 +1,8 @@
 import {
   addAddress,
+  deactivateAddress,
   listAddressesByUserId,
   modifyAddress,
-  removeAddress,
 } from '../models/address-model.js';
 import {findProfileByAuthId} from '../models/user-model.js';
 import {httpError} from '../../utils/http-error.js';
@@ -43,7 +43,7 @@ const putAddress = async (req, res, next) => {
 
 const deleteAddress = async (req, res, next) => {
   const userId = await getUserId(res);
-  const address = await removeAddress(
+  const address = await deactivateAddress(
     res.locals.supabase,
     userId,
     req.params.id,

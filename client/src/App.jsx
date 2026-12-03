@@ -1,13 +1,28 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Route, Routes, useNavigate} from 'react-router-dom';
+import Home from './views/Home';
 import Header from './components/Header';
 import LunchMenu from './components/LunchMenu';
 import MenuPage from './views/MenuPage';
 import CartView from './views/CartView';
+import RestaurantInfoPage from './views/RestaurantInfoPage';
+import OrdersView from './views/OrdersView';
+import AccountSettingsView from './views/AccountSettingsView';
+import {supabase} from './lib/supabaseClient';
 
 function App() {
   const [cart, setCart] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const {
+      data: {subscription},
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') navigate('/', {replace: true});
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
 
   function addToCart(product) {
     setCart((currentCart) => {
@@ -55,24 +70,23 @@ function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="mx-auto max-width: 650px p-8 font-sans">
+    <div className="mx-auto w-full max-w-6xl px-4 py-4 font-sans sm:px-6 sm:py-8">
       <Header cartCount={cartCount} onOpenCart={() => navigate('/cart')} />
 
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route
-          path="/"
+          path="/menu"
           element={
             <MenuPage cart={cart} setCart={setCart} addToCart={addToCart} />
           }
         />
-        <Route
-          path="/lunch-menu"
-          element={<LunchMenu />}
-        />
-        <Route
-          path="/lunch-menu/"
-          element={<LunchMenu />}
-        />
+        <Route path="/lunch-menu" element={<LunchMenu />} />
+
+        <Route path="/lunch-menu/" element={<LunchMenu />} />
+
+        <Route path="/restaurant" element={<RestaurantInfoPage />} />
+
         <Route
           path="/cart"
           element={
@@ -84,6 +98,8 @@ function App() {
             />
           }
         />
+        <Route path="/orders" element={<OrdersView />} />
+        <Route path="/account" element={<AccountSettingsView />} />
       </Routes>
     </div>
   );
