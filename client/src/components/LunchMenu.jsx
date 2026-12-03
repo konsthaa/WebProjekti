@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
+import {formatDate} from '../utils/formatDate';
 import AdminLunchMenu from './AdminLunchMenu';
 
 function LunchMenu() {
@@ -78,7 +79,7 @@ function LunchMenu() {
       ) : (
         Object.entries(groupedItems).map(([date, dateItems]) => (
           <section key={date}>
-            <h3>{date}</h3>
+            <h3>{formatDate(date)}</h3>
             <ul style={{listStyle: 'none', padding: 0}}>
               {dateItems.map((item) => (
                 <li

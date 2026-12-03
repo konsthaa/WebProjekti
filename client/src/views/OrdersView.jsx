@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {Navigate} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
 import {fetchData} from '../utils/fetchData';
+import {formatDate} from '../utils/formatDate';
 
 const ORDER_STATUSES = [
   'Pending',
@@ -452,7 +453,7 @@ function OrdersView() {
                           </span>
                         </div>
                         <p className="mt-1 text-sm text-ink/70">
-                          Date: {order.date}
+                          Date: {formatDate(order.date)}
                         </p>
                         {isAdmin && (
                           <p className="mt-1 text-sm text-ink/70">
