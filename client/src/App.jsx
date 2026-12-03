@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Route, Routes, useNavigate} from 'react-router-dom';
 import Header from './components/Header';
 import LunchMenu from './components/LunchMenu';
@@ -6,10 +6,22 @@ import MenuPage from './views/MenuPage';
 import CartView from './views/CartView';
 import RestaurantInfoPage from './views/RestaurantInfoPage';
 import OrdersView from './views/OrdersView';
+import AccountSettingsView from './views/AccountSettingsView';
+import {supabase} from './lib/supabaseClient';
 
 function App() {
   const [cart, setCart] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const {
+      data: {subscription},
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') navigate('/', {replace: true});
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
 
   function addToCart(product) {
     setCart((currentCart) => {
@@ -88,6 +100,7 @@ function App() {
           }
         />
         <Route path="/orders" element={<OrdersView />} />
+        <Route path="/account" element={<AccountSettingsView />} />
       </Routes>
     </div>
   );

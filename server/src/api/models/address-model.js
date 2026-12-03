@@ -1,7 +1,7 @@
 import {dbError} from '../../utils/http-error.js';
 
 const TABLE = 'ADDRESSES';
-const COLUMNS = 'id, address, postal_code, city, country';
+const COLUMNS = 'id, address, postal_code, city, country, active';
 const FIELDS = ['address', 'postal_code', 'city', 'country'];
 
 // Only the listed fields reach the database; user_id is set by the server
@@ -18,6 +18,7 @@ const listAddressesByUserId = async (client, userId) => {
     .from(TABLE)
     .select(COLUMNS)
     .eq('user_id', userId)
+    .eq('active', true)
     .order('id', {ascending: true});
 
   if (error) throw dbError(error, 'Could not load addresses');
@@ -27,7 +28,7 @@ const listAddressesByUserId = async (client, userId) => {
 const addAddress = async (client, userId, address) => {
   const {data, error} = await client
     .from(TABLE)
-    .insert({...pickFields(address), user_id: userId})
+    .insert({...pickFields(address), user_id: userId, active: true})
     .select(COLUMNS)
     .single();
 
@@ -48,17 +49,18 @@ const modifyAddress = async (client, userId, id, address) => {
   return data;
 };
 
-const removeAddress = async (client, userId, id) => {
+const deactivateAddress = async (client, userId, id) => {
   const {data, error} = await client
     .from(TABLE)
-    .delete()
+    .update({active: false})
     .eq('id', id)
     .eq('user_id', userId)
+    .eq('active', true)
     .select('id')
     .maybeSingle();
 
-  if (error) throw dbError(error, 'Could not delete address');
+  if (error) throw dbError(error, 'Could not deactivate address');
   return data;
 };
 
-export {listAddressesByUserId, addAddress, modifyAddress, removeAddress};
+export {listAddressesByUserId, addAddress, modifyAddress, deactivateAddress};
