@@ -188,31 +188,31 @@ function SignInMenu() {
   }
 
   const menuClassName =
-    'absolute top-full right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-stone-200 bg-white p-4 text-left text-stone-900 shadow-lg';
+    'absolute top-full right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-ink/15 bg-surface p-4 text-left text-ink shadow-lg';
 
-  const fieldClassName = 'grid gap-1 text-sm font-medium text-stone-700';
+  const fieldClassName = 'grid gap-1 text-sm font-medium text-ink/80';
 
   const inputClassName =
-    'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base font-normal text-stone-900 focus:border-stone-500 focus:outline-none sm:text-sm';
+    'w-full rounded-lg border border-ink/20 bg-canvas px-3 py-2 text-base font-normal text-ink focus:border-accent focus:outline-none';
 
   const primaryButtonClassName =
-    'w-full cursor-pointer rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2';
+    'w-full cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2';
 
   const linkButtonClassName =
-    'mt-2 cursor-pointer text-sm text-stone-600 underline underline-offset-4 transition-colors hover:text-stone-900';
+    'mt-2 cursor-pointer text-sm text-ink/70 underline underline-offset-4 transition-colors hover:text-ink';
 
   const registerButtonClassName =
-    'mt-3 w-full cursor-pointer rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-50';
+    'mt-3 w-full cursor-pointer rounded-lg border border-ink/20 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas';
 
   if (loading) {
-    return <span className="text-sm text-stone-500">Loading account…</span>;
+    return <span className="text-sm text-ink/70">Loading account…</span>;
   }
 
   if (isPasswordRecovery) {
     return (
       <form
         onSubmit={handlePasswordUpdate}
-        className="w-72 rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
+        className="w-72 rounded-xl border border-ink/15 bg-surface p-4 shadow-sm"
       >
         <label className={fieldClassName}>
           New password
@@ -229,12 +229,12 @@ function SignInMenu() {
           Update password
         </button>
         {message && (
-          <p role="status" className="mt-2 text-sm text-emerald-700">
+          <p role="status" className="mt-2 text-sm text-emerald-300">
             {message}
           </p>
         )}
         {error && (
-          <p role="alert" className="mt-2 text-sm text-red-600">
+          <p role="alert" className="mt-2 text-sm text-red-300">
             {error}
           </p>
         )}
@@ -252,58 +252,58 @@ function SignInMenu() {
 
     return (
       <details className="relative">
-        <summary className="cursor-pointer list-none rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-100">
+        <summary className="cursor-pointer list-none rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
           {session.user.email} ▾
         </summary>
 
         <div className={menuClassName}>
           <div className="flex items-start justify-between gap-2">
-            <p className="truncate text-sm font-semibold text-stone-900">
+            <p className="truncate text-sm font-semibold text-ink">
               {session.user.email}
             </p>
-            <span className="shrink-0 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700">
+            <span className="shrink-0 rounded-full bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink/80">
               {roleLabel}
             </span>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-ink/10 pt-3">
             <button
               type="button"
               onClick={handleSignOut}
-              className="cursor-pointer rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50"
+              className="cursor-pointer rounded-lg border border-ink/20 px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:bg-canvas"
             >
               Sign out
             </button>
             <button
               type="button"
               onClick={loadOrders}
-              className="cursor-pointer rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+              className="cursor-pointer rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
             >
               {showOrders ? 'Hide my orders' : 'Load my orders'}
             </button>
           </div>
 
           {showOrders && orders !== null && (
-            <section className="mt-4 border-t border-stone-100 pt-3">
-              <h3 className="mb-2 text-sm font-semibold text-stone-900">
+            <section className="mt-4 border-t border-ink/10 pt-3">
+              <h3 className="mb-2 text-sm font-semibold text-ink">
                 My orders
               </h3>
               {orders.length === 0 ? (
-                <p className="text-sm text-stone-500">No orders yet.</p>
+                <p className="text-sm text-ink/70">No orders yet.</p>
               ) : (
                 <ul className="max-h-60 space-y-2 overflow-y-auto pr-1 text-sm">
                   {orders.map((order) => (
                     <li
                       key={order.order_id}
-                      className="rounded-lg border border-stone-200 bg-stone-50 p-2.5"
+                      className="rounded-lg border border-ink/15 bg-canvas p-2.5"
                     >
-                      <div className="font-medium text-stone-900">
+                      <div className="font-medium text-ink">
                         Order #{order.order_id} — {order.date}
                       </div>
-                      <p className="mt-1 text-stone-600">
+                      <p className="mt-1 text-ink/70">
                         {order.order_detail || 'No details'}
                       </p>
-                      <p className="mt-1 text-xs text-stone-500">
+                      <p className="mt-1 text-xs text-ink/70">
                         Status: {order.order_status ?? 'Not set'}
                       </p>
                     </li>
@@ -314,7 +314,7 @@ function SignInMenu() {
           )}
 
           {error && (
-            <p role="alert" className="mt-3 text-sm text-red-600">
+            <p role="alert" className="mt-3 text-sm text-red-300">
               {error}
             </p>
           )}
@@ -325,7 +325,7 @@ function SignInMenu() {
 
   return (
     <details className="relative">
-      <summary className="cursor-pointer list-none rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-100">
+      <summary className="cursor-pointer list-none rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
         Sign in / Register ▾
       </summary>
       <div className={menuClassName}>
@@ -409,9 +409,9 @@ function SignInMenu() {
           {mode === 'register' ? 'I already have an account' : 'Register'}
         </button>
 
-        {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
+        {message && <p className="mt-3 text-sm text-emerald-300">{message}</p>}
         {error && (
-          <p role="alert" className="mt-3 text-sm text-red-600">
+          <p role="alert" className="mt-3 text-sm text-red-300">
             {error}
           </p>
         )}

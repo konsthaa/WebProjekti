@@ -47,13 +47,13 @@ const CartView = ({
         {statusMessage && (
           <p
             className={`mb-4 font-medium ${
-              isError ? 'text-red-600' : 'text-green-700'
+              isError ? 'text-red-300' : 'text-emerald-300'
             }`}
           >
             {statusMessage}
           </p>
         )}
-        <p className="mb-6 text-gray-600">Ostoskorisi on tyhjä.</p>
+        <p className="mb-6 text-ink/70">Ostoskorisi on tyhjä.</p>
         <Link to="/" className="btn-primary">
           Siirry ruokalistaan
         </Link>
@@ -70,7 +70,7 @@ const CartView = ({
         </Link>
       </div>
 
-      <ul className="divide-y divide-gray-200 border-y border-gray-200">
+      <ul className="divide-y divide-ink/15 border-y border-ink/15">
         {cart.map((item) => (
           <li
             key={item.product.product_id}
@@ -78,7 +78,7 @@ const CartView = ({
           >
             <div>
               <p className="font-medium">{item.product.name}</p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-ink/70">
                 {Number(item.product.price).toFixed(2)} € / kpl
               </p>
             </div>
@@ -106,7 +106,7 @@ const CartView = ({
               <button
                 type="button"
                 onClick={() => removeFromCart(item.product.product_id)}
-                className="ml-2 text-sm text-red-600 hover:underline"
+                className="ml-2 text-sm text-red-300 hover:underline"
               >
                 Poista
               </button>
@@ -123,7 +123,7 @@ const CartView = ({
       {statusMessage && (
         <p
           className={`mt-4 text-sm ${
-            isError ? 'text-red-600' : 'text-green-700'
+            isError ? 'text-red-300' : 'text-emerald-300'
           }`}
         >
           {statusMessage}

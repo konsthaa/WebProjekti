@@ -42,7 +42,7 @@ function OrderDetails({orderDetail}) {
 
   if (!Array.isArray(items)) {
     return (
-      <p className="mt-2 whitespace-pre-wrap text-sm text-stone-600">
+      <p className="mt-2 whitespace-pre-wrap text-sm text-ink/70">
         {typeof orderDetail === 'string'
           ? orderDetail || 'No order details'
           : JSON.stringify(orderDetail ?? 'No order details')}
@@ -52,8 +52,8 @@ function OrderDetails({orderDetail}) {
 
   return (
     <div className="mt-3">
-      <h3 className="text-sm font-semibold text-stone-800">Items</h3>
-      <ul className="mt-1 space-y-1 text-sm text-stone-600">
+      <h3 className="text-sm font-semibold text-ink">Items</h3>
+      <ul className="mt-1 space-y-1 text-sm text-ink/70">
         {items.map((item, index) => (
           <li key={`${item.product_id ?? item.name ?? 'item'}-${index}`}>
             {item.name ?? `Product #${item.product_id ?? index + 1}`}
@@ -65,7 +65,7 @@ function OrderDetails({orderDetail}) {
         ))}
       </ul>
       {details?.total != null && (
-        <p className="mt-2 text-sm font-semibold text-stone-800">
+        <p className="mt-2 text-sm font-semibold text-ink">
           Total: {Number(details.total).toFixed(2)} €
         </p>
       )}
@@ -332,7 +332,7 @@ function OrdersView() {
     return (
       <main className="mx-auto max-w-3xl p-6">
         <h1 className="mb-4 text-2xl font-bold">Orders</h1>
-        <p className="text-stone-600">
+        <p className="text-ink/70">
           Please sign in to view your orders.
         </p>
       </main>
@@ -344,12 +344,12 @@ function OrdersView() {
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Orders</h1>
         <div className="flex flex-col items-end gap-1">
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-ink/70">
             {autoUpdate
               ? `Refreshes in: ${refreshCountdown}s`
               : 'Auto-update off'}
           </p>
-          <label className="flex items-center gap-2 text-sm text-stone-700">
+          <label className="flex items-center gap-2 text-sm text-ink/80">
             <input
               type="checkbox"
               checked={autoUpdate}
@@ -360,17 +360,17 @@ function OrdersView() {
         </div>
       </div>
       <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <label className="flex items-center gap-2 text-sm text-stone-700">
+        <label className="flex items-center gap-2 text-sm text-ink/80">
           Filter by order ID
           <input
             type="search"
-            className="rounded-lg border border-stone-300 bg-white px-3 py-2"
+            className="rounded-lg border border-ink/20 bg-canvas px-3 py-2 text-ink"
             value={orderIdFilter}
             onChange={(event) => setOrderIdFilter(event.target.value)}
             placeholder="Order ID"
           />
         </label>
-        <label className="flex items-center gap-2 text-sm text-stone-700">
+        <label className="flex items-center gap-2 text-sm text-ink/80">
           <input
             type="checkbox"
             checked={showHiddenOrders}
@@ -381,22 +381,22 @@ function OrdersView() {
       </div>
 
       {refreshError && (
-        <p role="alert" className="mb-4 text-red-700">
+        <p role="alert" className="mb-4 text-red-300">
           Could not refresh orders: {refreshError}
         </p>
       )}
       {error ? (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-red-300">
           Could not load orders: {error}
         </p>
       ) : orders.length === 0 ? (
-        <p className="text-stone-600">No orders yet.</p>
+        <p className="text-ink/70">No orders yet.</p>
       ) : orderGroups.length === 0 ? (
-        <p className="text-stone-600">No orders match these filters.</p>
+        <p className="text-ink/70">No orders match these filters.</p>
       ) : (
         <>
           {updateError && (
-            <p role="alert" className="mb-4 text-red-700">
+            <p role="alert" className="mb-4 text-red-300">
               Could not update order: {updateError}
             </p>
           )}
@@ -409,10 +409,10 @@ function OrdersView() {
 
               return (
                 <section key={category}>
-                  <h2 className="mb-3 text-lg font-semibold text-stone-800">
+                  <h2 className="mb-3 text-lg font-semibold text-accent">
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-lg py-1 text-left hover:text-stone-600"
+                      className="flex w-full items-center justify-between rounded-lg py-1 text-left hover:text-ink/70"
                       aria-expanded={!isCollapsed}
                       aria-controls={categoryId}
                       onClick={() =>
@@ -447,31 +447,31 @@ function OrdersView() {
                     return (
                       <li
                         key={order.order_id}
-                        className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
+                        className="rounded-xl border border-ink/15 bg-surface p-4 shadow-sm"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
-                          <h3 className="font-semibold text-stone-900">
+                          <h3 className="font-semibold text-ink">
                             Order #{order.order_id}
                           </h3>
-                          <span className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">
+                          <span className="rounded-full bg-canvas px-3 py-1 text-sm text-ink/80">
                             {order.order_status || 'Status unavailable'}
                           </span>
                         </div>
-                        <p className="mt-1 text-sm text-stone-500">
+                        <p className="mt-1 text-sm text-ink/70">
                           Date: {order.date}
                         </p>
                         {isAdmin && (
-                          <p className="mt-1 text-sm text-stone-500">
+                          <p className="mt-1 text-sm text-ink/70">
                             User ID: {order.user_id}
                           </p>
                         )}
                         <OrderDetails orderDetail={order.order_detail} />
                         {isAdmin && (
-                          <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-stone-100 pt-4">
-                            <label className="grid gap-1 text-sm font-medium text-stone-700">
+                          <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-ink/10 pt-4">
+                            <label className="grid gap-1 text-sm font-medium text-ink/80">
                               Update status
                               <select
-                                className="rounded-lg border border-stone-300 bg-white px-3 py-2"
+                                className="rounded-lg border border-ink/20 bg-canvas px-3 py-2 text-ink"
                                 value={selectedStatus}
                                 disabled={savingOrderId !== null}
                                 onChange={(event) =>
@@ -490,7 +490,7 @@ function OrdersView() {
                             </label>
                             <button
                               type="button"
-                              className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
                               disabled={
                                 savingOrderId !== null ||
                                 selectedStatus === order.order_status
@@ -503,7 +503,7 @@ function OrdersView() {
                             </button>
                             <button
                               type="button"
-                              className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-300 transition-colors hover:bg-red-950/40 disabled:cursor-not-allowed disabled:opacity-50"
                               disabled={
                                 savingOrderId !== null ||
                                 order.order_status === 'Cancelled'

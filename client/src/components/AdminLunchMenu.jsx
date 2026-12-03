@@ -13,10 +13,10 @@ const emptyItem = {
 };
 
 const fieldClassName =
-  'mt-1 block w-full rounded-md border border-stone-400 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-red-700 focus:outline-none focus:ring-2 focus:ring-red-700';
-const labelClassName = 'block text-sm font-medium text-stone-800';
+  'mt-1 block w-full rounded-md border border-ink/20 bg-canvas px-3 py-2 text-ink shadow-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent';
+const labelClassName = 'block text-sm font-medium text-ink/80';
 const buttonClassName =
-  'rounded-md border border-stone-400 bg-white px-3 py-2 font-medium text-stone-900 hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-60';
+  'rounded-md border border-ink/20 bg-surface px-3 py-2 font-medium text-ink hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60';
 
 function AdminLunchMenu({items, onChanged}) {
   const [session, setSession] = useState(null);
@@ -188,7 +188,7 @@ function AdminLunchMenu({items, onChanged}) {
 
   if (role !== 'admin') {
     return accessError ? (
-      <p className="text-sm text-red-700" role="alert">
+      <p className="text-sm text-red-300" role="alert">
         {accessError}
       </p>
     ) : null;
@@ -216,7 +216,7 @@ function AdminLunchMenu({items, onChanged}) {
           }}
         >
           <section
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg bg-white p-5 text-gray-900 shadow-xl"
+            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg bg-surface p-5 text-ink shadow-xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="lunch-menu-admin-title"
@@ -301,10 +301,10 @@ function AdminLunchMenu({items, onChanged}) {
                 ].map(([name, label]) => (
                   <label
                     key={name}
-                    className="mr-4 inline-flex items-center gap-2 text-sm text-stone-800"
+                    className="mr-4 inline-flex items-center gap-2 text-sm text-ink/80"
                   >
                     <input
-                      className="size-4 rounded border-stone-400 text-red-700 focus:ring-red-700"
+                      className="size-4 rounded border-ink/20 text-accent focus:ring-accent"
                       name={name}
                       type="checkbox"
                       checked={Boolean(form[name])}
@@ -339,8 +339,8 @@ function AdminLunchMenu({items, onChanged}) {
               </form>
             )}
 
-            {message && <p className="mt-4 text-sm text-green-800" role="status">{message}</p>}
-            {error && <p className="mt-4 text-sm text-red-700" role="alert">{error}</p>}
+            {message && <p className="mt-4 text-sm text-emerald-300" role="status">{message}</p>}
+            {error && <p className="mt-4 text-sm text-red-300" role="alert">{error}</p>}
           </section>
         </div>
       )}

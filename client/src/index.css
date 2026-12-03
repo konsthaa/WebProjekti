@@ -1,8 +1,11 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-brand: #1f6f50;
-  --color-brand-dark: #16523b;
+  --color-canvas: #100d0b;
+  --color-surface: #1c1714;
+  --color-ink: #f4f0ea;
+  --color-accent: #d06b42;
+  --color-accent-hover: #df7850;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
@@ -10,22 +13,25 @@
   body {
     font-family: var(--font-sans);
     line-height: 1.5;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
   h2 {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--color-red-900);
+    color: var(--color-accent);
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium text-white transition;
-    background-color: var(--color-brand);
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium text-canvas transition;
+    background-color: var(--color-accent);
   }
 
   .btn-primary:hover {
-    background-color: var(--color-brand-dark);
+    background-color: var(--color-accent-hover);
   }
 }

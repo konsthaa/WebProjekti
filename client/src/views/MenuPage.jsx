@@ -51,7 +51,7 @@ function MenuPage({addToCart}) {
         {loading ? (
           <p>Loading menu...</p>
         ) : errorMsg ? (
-          <p role="alert" style={{color: 'red'}}>
+          <p role="alert" className="text-red-300">
             Error: {errorMsg}
           </p>
         ) : products.length === 0 ? (
@@ -69,7 +69,8 @@ function MenuPage({addToCart}) {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '1rem',
-                        border: '1px solid #900',
+                        border: '1px solid rgba(251, 246, 238, 0.18)',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '8px',
                         padding: '1.25rem',
                         marginBottom: '1rem',
@@ -91,14 +92,19 @@ function MenuPage({addToCart}) {
                           </strong>
                         </div>
 
-                        <p style={{margin: '0.5rem 0', color: 'black'}}>
+                        <p
+                          style={{
+                            margin: '0.5rem 0',
+                            color: 'var(--color-ink)',
+                          }}
+                        >
                           {product.description}
                         </p>
 
                         <div
                           style={{
                             fontSize: '0.9rem',
-                            color: '#555',
+                            color: 'rgba(251, 246, 238, 0.72)',
                             marginTop: '0.75rem',
                           }}
                         >
