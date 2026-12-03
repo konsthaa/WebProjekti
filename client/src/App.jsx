@@ -57,7 +57,7 @@ function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="mx-auto max-w-[650px] px-4 py-4 sm:px-8 sm:py-8 p-8 font-sans">
+    <div className="mx-auto w-full max-w-6xl px-4 py-4 font-sans sm:px-6 sm:py-8">
       <Header cartCount={cartCount} onOpenCart={() => navigate('/cart')} />
 
       <Routes>

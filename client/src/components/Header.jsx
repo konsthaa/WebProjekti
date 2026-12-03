@@ -31,7 +31,7 @@ function Header({cartCount = 0}) {
 
   return (
     <header className="w-full bg-white border-b border-stone-200 shadow-xs mb-8">
-      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:flex-nowrap sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:flex-nowrap md:px-6">
         <Link
           to="/"
           aria-label="Bistro Liekki etusivu"
@@ -40,7 +40,7 @@ function Header({cartCount = 0}) {
           RaffiAla
         </Link>
 
-        <nav aria-label="Päänavigaatio" className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 sm:order-none sm:w-auto sm:flex-nowrap sm:gap-5">
+        <nav aria-label="Päänavigaatio" className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 md:order-none md:w-auto md:flex-nowrap md:gap-5">
           <Link className={headerLinkClass} to="/restaurant">
             Info
           </Link>
