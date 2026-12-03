@@ -193,7 +193,7 @@ function SignInMenu() {
   const fieldClassName = 'grid gap-1 text-sm font-medium text-stone-700';
 
   const inputClassName =
-    'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-normal text-stone-900 focus:border-stone-500 focus:outline-none';
+    'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base font-normal text-stone-900 focus:border-stone-500 focus:outline-none sm:text-sm';
 
   const primaryButtonClassName =
     'w-full cursor-pointer rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2';
