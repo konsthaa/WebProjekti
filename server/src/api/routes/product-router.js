@@ -2,6 +2,7 @@ import express from 'express';
 import {body} from 'express-validator';
 import {
   deleteProduct,
+  getAdminProducts,
   getAllProducts,
   postProduct,
   putProduct,
@@ -23,16 +24,55 @@ const validateProduct = [
   validationErrors,
 ];
 
+const editableFields = new Set([
+  'name',
+  'description',
+  'price',
+  'category',
+  'veg',
+  'glut',
+  'lacto',
+  'image_url',
+  'active',
+]);
+
+const validateProductUpdate = [
+  body()
+    .custom(
+      (value) =>
+        isNonEmptyObject(value) &&
+        Object.keys(value).every((field) => editableFields.has(field)),
+    )
+    .withMessage('Provide valid product fields'),
+  body('name').optional().isString().trim().notEmpty(),
+  body('description').optional().isString().trim(),
+  body('price').optional().isFloat({min: 0}).toFloat(),
+  body('category').optional().isString().trim().notEmpty(),
+  body('veg').optional().isBoolean({strict: true}),
+  body('glut').optional().isBoolean({strict: true}),
+  body('lacto').optional().isBoolean({strict: true}),
+  body('image_url').optional().isString().trim(),
+  body('active').optional().isBoolean({strict: true}),
+  validationErrors,
+];
+
 // /api/v1/products
 productRouter
   .route('/')
   .get(getAllProducts)
   .post(authenticateToken, authorizeAdmin, validateProduct, postProduct);
 
+productRouter.get(
+  '/admin',
+  authenticateToken,
+  authorizeAdmin,
+  getAdminProducts,
+);
+
 // /api/v1/products/:id
 productRouter
   .route('/:id')
-  .put(authenticateToken, authorizeAdmin, validateProduct, putProduct)
+  .put(authenticateToken, authorizeAdmin, validateProductUpdate, putProduct)
   .delete(authenticateToken, authorizeAdmin, deleteProduct);
 
 export default productRouter;

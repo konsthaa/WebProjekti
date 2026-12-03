@@ -1,10 +1,12 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
+import AdminProducts from '../components/AdminProducts';
 
 function MenuPage({addToCart}) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -13,7 +15,10 @@ function MenuPage({addToCart}) {
       try {
         const result = await fetchData('/api/v1/products');
 
-        if (!cancelled) setProducts(result);
+        if (!cancelled) {
+          setProducts(result);
+          setErrorMsg(null);
+        }
       } catch (error) {
         if (!cancelled) {
           setErrorMsg(
@@ -30,7 +35,7 @@ function MenuPage({addToCart}) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshKey]);
 
   const groupedProducts = products.reduce((groups, product) => {
     const category = product.category || 'Other';
@@ -41,6 +46,7 @@ function MenuPage({addToCart}) {
 
   return (
     <main>
+      <AdminProducts onChanged={() => setRefreshKey((current) => current + 1)} />
       <section id="menu">
         {loading ? (
           <p>Loading menu...</p>
