@@ -9,7 +9,22 @@ const ORDER_STATUSES = [
   'Ready-to-pickup',
   'Completed',
 ];
+const ORDER_CATEGORIES = [...ORDER_STATUSES, 'Cancelled'];
+const HIDDEN_ORDER_STATUSES = new Set(['Completed', 'Cancelled']);
 const ORDER_POLL_INTERVAL_MS = 30_000;
+
+function compareNewestFirst(firstOrder, secondOrder) {
+  const firstDate = new Date(firstOrder.date).getTime();
+  const secondDate = new Date(secondOrder.date).getTime();
+  const firstDateIsValid = Number.isFinite(firstDate);
+  const secondDateIsValid = Number.isFinite(secondDate);
+
+  if (firstDateIsValid && secondDateIsValid && firstDate !== secondDate) {
+    return secondDate - firstDate;
+  }
+  if (firstDateIsValid !== secondDateIsValid) return firstDateIsValid ? -1 : 1;
+  return Number(secondOrder.order_id) - Number(firstOrder.order_id);
+}
 
 function parseOrderDetail(orderDetail) {
   if (typeof orderDetail !== 'string') return orderDetail;
@@ -70,9 +85,32 @@ function OrdersView() {
   const [updateError, setUpdateError] = useState('');
   const [refreshError, setRefreshError] = useState('');
   const [autoUpdate, setAutoUpdate] = useState(true);
+  const [showHiddenOrders, setShowHiddenOrders] = useState(false);
+  const [orderIdFilter, setOrderIdFilter] = useState('');
+  const [collapsedCategories, setCollapsedCategories] = useState({});
   const [refreshCountdown, setRefreshCountdown] = useState(
     ORDER_POLL_INTERVAL_MS / 1000,
   );
+
+  const filteredOrders = orders
+    .filter((order) => {
+      const isHidden = HIDDEN_ORDER_STATUSES.has(order.order_status);
+      const matchesVisibility = showHiddenOrders || !isHidden;
+      const matchesId = String(order.order_id).includes(orderIdFilter.trim());
+
+      return matchesVisibility && matchesId;
+    })
+    .sort(compareNewestFirst);
+  const orderGroups = ORDER_CATEGORIES.map((category) => ({
+    category,
+    orders: filteredOrders.filter((order) => order.order_status === category),
+  })).filter((group) => group.orders.length > 0);
+  const uncategorizedOrders = filteredOrders.filter(
+    (order) => !ORDER_CATEGORIES.includes(order.order_status),
+  );
+  if (uncategorizedOrders.length > 0) {
+    orderGroups.push({category: 'Other', orders: uncategorizedOrders});
+  }
 
   useEffect(() => {
     let mounted = true;
@@ -321,6 +359,26 @@ function OrdersView() {
           </label>
         </div>
       </div>
+      <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <label className="flex items-center gap-2 text-sm text-stone-700">
+          Filter by order ID
+          <input
+            type="search"
+            className="rounded-lg border border-stone-300 bg-white px-3 py-2"
+            value={orderIdFilter}
+            onChange={(event) => setOrderIdFilter(event.target.value)}
+            placeholder="Order ID"
+          />
+        </label>
+        <label className="flex items-center gap-2 text-sm text-stone-700">
+          <input
+            type="checkbox"
+            checked={showHiddenOrders}
+            onChange={(event) => setShowHiddenOrders(event.target.checked)}
+          />
+          Show completed and cancelled orders
+        </label>
+      </div>
 
       {refreshError && (
         <p role="alert" className="mb-4 text-red-700">
@@ -333,6 +391,8 @@ function OrdersView() {
         </p>
       ) : orders.length === 0 ? (
         <p className="text-stone-600">No orders yet.</p>
+      ) : orderGroups.length === 0 ? (
+        <p className="text-stone-600">No orders match these filters.</p>
       ) : (
         <>
           {updateError && (
@@ -340,90 +400,128 @@ function OrdersView() {
               Could not update order: {updateError}
             </p>
           )}
-          <ul className="space-y-4">
-            {orders.map((order) => {
-              const selectedStatus =
-                statusDrafts[order.order_id] ?? order.order_status;
-              const isSaving = savingOrderId === order.order_id;
-              const statusOptions =
-                order.order_status === 'Cancelled'
-                  ? [...ORDER_STATUSES, 'Cancelled']
-                  : ORDER_STATUSES;
+          <div className="space-y-6">
+            {orderGroups.map(({category, orders: categoryOrders}) => {
+              const isCollapsed = Boolean(collapsedCategories[category]);
+              const categoryId = `orders-${category
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')}`;
 
               return (
-                <li
-                  key={order.order_id}
-                  className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h2 className="font-semibold text-stone-900">
-                      Order #{order.order_id}
-                    </h2>
-                    <span className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">
-                      {order.order_status || 'Status unavailable'}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-stone-500">
-                    Date: {order.date}
-                  </p>
-                  {isAdmin && (
-                    <p className="mt-1 text-sm text-stone-500">
-                      User ID: {order.user_id}
-                    </p>
-                  )}
-                  <OrderDetails orderDetail={order.order_detail} />
-                  {isAdmin && (
-                    <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-stone-100 pt-4">
-                      <label className="grid gap-1 text-sm font-medium text-stone-700">
-                        Update status
-                        <select
-                          className="rounded-lg border border-stone-300 bg-white px-3 py-2"
-                          value={selectedStatus}
-                          disabled={savingOrderId !== null}
-                          onChange={(event) =>
-                            setStatusDrafts((currentDrafts) => ({
-                              ...currentDrafts,
-                              [order.order_id]: event.target.value,
-                            }))
-                          }
-                        >
-                          {statusOptions.map((status) => (
-                            <option key={status} value={status}>
-                              {status}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <button
-                        type="button"
-                        className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50"
-                        disabled={
-                          savingOrderId !== null ||
-                          selectedStatus === order.order_status
-                        }
-                        onClick={() =>
-                          updateOrderStatus(order.order_id, selectedStatus)
-                        }
+                <section key={category}>
+                  <h2 className="mb-3 text-lg font-semibold text-stone-800">
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between rounded-lg py-1 text-left hover:text-stone-600"
+                      aria-expanded={!isCollapsed}
+                      aria-controls={categoryId}
+                      onClick={() =>
+                        setCollapsedCategories((current) => ({
+                          ...current,
+                          [category]: !current[category],
+                        }))
+                      }
+                    >
+                      <span>
+                        {category} ({categoryOrders.length})
+                      </span>
+                      <span aria-hidden="true">
+                        {isCollapsed ? 'Show' : 'Hide'}
+                      </span>
+                    </button>
+                  </h2>
+                  <ul
+                    id={categoryId}
+                    className="space-y-4"
+                    hidden={isCollapsed}
+                  >
+                  {categoryOrders.map((order) => {
+                    const selectedStatus =
+                      statusDrafts[order.order_id] ?? order.order_status;
+                    const isSaving = savingOrderId === order.order_id;
+                    const statusOptions =
+                      order.order_status === 'Cancelled'
+                        ? [...ORDER_STATUSES, 'Cancelled']
+                        : ORDER_STATUSES;
+
+                    return (
+                      <li
+                        key={order.order_id}
+                        className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
                       >
-                        {isSaving ? 'Saving...' : 'Save status'}
-                      </button>
-                      <button
-                        type="button"
-                        className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                        disabled={
-                          savingOrderId !== null ||
-                          order.order_status === 'Cancelled'
-                        }
-                        onClick={() => cancelOrder(order.order_id)}
-                      >
-                        Cancel order
-                      </button>
-                    </div>
-                  )}
-                </li>
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <h3 className="font-semibold text-stone-900">
+                            Order #{order.order_id}
+                          </h3>
+                          <span className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">
+                            {order.order_status || 'Status unavailable'}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-sm text-stone-500">
+                          Date: {order.date}
+                        </p>
+                        {isAdmin && (
+                          <p className="mt-1 text-sm text-stone-500">
+                            User ID: {order.user_id}
+                          </p>
+                        )}
+                        <OrderDetails orderDetail={order.order_detail} />
+                        {isAdmin && (
+                          <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-stone-100 pt-4">
+                            <label className="grid gap-1 text-sm font-medium text-stone-700">
+                              Update status
+                              <select
+                                className="rounded-lg border border-stone-300 bg-white px-3 py-2"
+                                value={selectedStatus}
+                                disabled={savingOrderId !== null}
+                                onChange={(event) =>
+                                  setStatusDrafts((currentDrafts) => ({
+                                    ...currentDrafts,
+                                    [order.order_id]: event.target.value,
+                                  }))
+                                }
+                              >
+                                {statusOptions.map((status) => (
+                                  <option key={status} value={status}>
+                                    {status}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            <button
+                              type="button"
+                              className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50"
+                              disabled={
+                                savingOrderId !== null ||
+                                selectedStatus === order.order_status
+                              }
+                              onClick={() =>
+                                updateOrderStatus(order.order_id, selectedStatus)
+                              }
+                            >
+                              {isSaving ? 'Saving...' : 'Save status'}
+                            </button>
+                            <button
+                              type="button"
+                              className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                              disabled={
+                                savingOrderId !== null ||
+                                order.order_status === 'Cancelled'
+                              }
+                              onClick={() => cancelOrder(order.order_id)}
+                            >
+                              Cancel order
+                            </button>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                  </ul>
+                </section>
               );
             })}
-          </ul>
+          </div>
         </>
       )}
     </main>

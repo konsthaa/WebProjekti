@@ -1,13 +1,17 @@
 import {
   addProduct,
+  listActiveProducts,
   listAllProducts,
   modifyProduct,
-  removeProduct,
 } from '../models/product-model.js';
 import {httpError} from '../../utils/http-error.js';
 
 const getAllProducts = async (req, res) => {
-  res.json(await listAllProducts());
+  res.json(await listActiveProducts());
+};
+
+const getAdminProducts = async (req, res) => {
+  res.json(await listAllProducts(res.locals.supabase));
 };
 
 const postProduct = async (req, res) => {
@@ -29,9 +33,19 @@ const putProduct = async (req, res, next) => {
 };
 
 const deleteProduct = async (req, res, next) => {
-  const product = await removeProduct(res.locals.supabase, req.params.id);
+  const product = await modifyProduct(
+    res.locals.supabase,
+    req.params.id,
+    {active: false},
+  );
   if (!product) return next(httpError(404, 'Product not found'));
   res.status(204).end();
 };
 
-export {getAllProducts, postProduct, putProduct, deleteProduct};
+export {
+  getAllProducts,
+  getAdminProducts,
+  postProduct,
+  putProduct,
+  deleteProduct,
+};

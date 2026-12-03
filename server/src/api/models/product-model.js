@@ -3,20 +3,31 @@ import {dbError} from '../../utils/http-error.js';
 
 const TABLE = 'PRODUCTS';
 
-const listAllProducts = async () => {
+const listActiveProducts = async () => {
   const {data, error} = await supabase
     .from(TABLE)
     .select('*')
+    .eq('active', true)
     .order('product_id', {ascending: true});
 
   if (error) throw dbError(error, 'Could not load products');
   return data;
 };
 
+const listAllProducts = async (client) => {
+  const {data, error} = await client
+    .from(TABLE)
+    .select('*')
+    .order('product_id', {ascending: true});
+
+  if (error) throw dbError(error, 'Could not load all products');
+  return data;
+};
+
 const findProductsByIds = async (client, ids) => {
   const {data, error} = await client
     .from(TABLE)
-    .select('product_id, name, price')
+    .select('product_id, name, price, active')
     .in('product_id', ids);
 
   if (error) throw dbError(error, 'Could not validate order products');
@@ -46,22 +57,10 @@ const modifyProduct = async (client, id, product) => {
   return data;
 };
 
-const removeProduct = async (client, id) => {
-  const {data, error} = await client
-    .from(TABLE)
-    .delete()
-    .eq('product_id', id)
-    .select('product_id')
-    .maybeSingle();
-
-  if (error) throw dbError(error, 'Could not delete product');
-  return data;
-};
-
 export {
+  listActiveProducts,
   listAllProducts,
   findProductsByIds,
   addProduct,
   modifyProduct,
-  removeProduct,
 };
