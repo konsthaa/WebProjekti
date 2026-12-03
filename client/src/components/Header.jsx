@@ -48,10 +48,10 @@ function Header({cartCount = 0}) {
             Menu
           </Link>
           <Link className={headerLinkClass} to="/lunch-menu">
-            Lounasmenu
+            Lunch menu
           </Link>
           <Link className={headerLinkClass} to="/cart">
-            {cartCount > 0 ? `Ostoskori (${cartCount})` : 'Ostoskori'}
+            {cartCount > 0 ? `Cart (${cartCount})` : 'Cart'}
           </Link>
           {session?.user && (
             <Link className={headerLinkClass} to="/orders">

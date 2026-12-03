@@ -43,7 +43,7 @@ const CartView = ({
   if (cart.length === 0) {
     return (
       <div className="mx-auto max-w-2xl p-6 text-center">
-        <h1 className="mb-4 text-2xl font-bold">Ostoskori</h1>
+        <h1 className="mb-4 text-2xl font-bold">Cart</h1>
         {statusMessage && (
           <p
             className={`mb-4 font-medium ${
@@ -53,9 +53,9 @@ const CartView = ({
             {statusMessage}
           </p>
         )}
-        <p className="mb-6 text-ink/70">Ostoskorisi on tyhjä.</p>
+        <p className="mb-6 text-ink/70">Your cart is empty.</p>
         <Link to="/" className="btn-primary">
-          Siirry ruokalistaan
+          Back to menu
         </Link>
       </div>
     );
@@ -64,9 +64,9 @@ const CartView = ({
   return (
     <div className="mx-auto max-w-2xl p-6">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Ostoskori</h1>
+        <h1 className="text-2xl font-bold">Cart</h1>
         <Link to="/" className="text-sm underline">
-          ← Jatka valintaa
+          ← Add more items
         </Link>
       </div>
 
@@ -79,7 +79,7 @@ const CartView = ({
             <div>
               <p className="font-medium">{item.product.name}</p>
               <p className="text-sm text-ink/70">
-                {Number(item.product.price).toFixed(2)} € / kpl
+                {Number(item.product.price).toFixed(2)} € / pcs
               </p>
             </div>
 
@@ -108,7 +108,7 @@ const CartView = ({
                 onClick={() => removeFromCart(item.product.product_id)}
                 className="ml-2 text-sm text-red-300 hover:underline"
               >
-                Poista
+                Remove
               </button>
             </div>
           </li>
@@ -116,7 +116,7 @@ const CartView = ({
       </ul>
 
       <div className="mt-6 flex items-center justify-between text-lg font-bold">
-        <span>Yhteensä</span>
+        <span>Total</span>
         <span>{totalPrice.toFixed(2)} €</span>
       </div>
 
@@ -136,7 +136,7 @@ const CartView = ({
         disabled={loading}
         className="btn-primary mt-6 w-full"
       >
-        {loading ? 'Lähetetään tilausta...' : 'Place order'}
+        {loading ? 'Placing order...' : 'Place order'}
       </button>
     </div>
   );
