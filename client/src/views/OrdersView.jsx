@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {Navigate} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
 import {fetchData} from '../utils/fetchData';
 
@@ -329,14 +330,7 @@ function OrdersView() {
   }
 
   if (!session?.user) {
-    return (
-      <main className="mx-auto max-w-3xl p-6">
-        <h1 className="mb-4 text-2xl font-bold">Orders</h1>
-        <p className="text-stone-600">
-          Please sign in to view your orders.
-        </p>
-      </main>
-    );
+    return <Navigate to="/" replace />;
   }
 
   return (

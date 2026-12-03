@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
-import {fetchData} from '../utils/fetchData';
 
 function SignInMenu() {
   const [session, setSession] = useState(null);
@@ -13,8 +13,6 @@ function SignInMenu() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const [orders, setOrders] = useState(null);
-  const [showOrders, setShowOrders] = useState(false);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const [newPassword, setNewPassword] = useState('');
 
@@ -141,49 +139,6 @@ function SignInMenu() {
     const {error: signOutError} = await supabase.auth.signOut();
     if (signOutError) {
       setError(signOutError.message);
-    } else {
-      setOrders(null);
-      setShowOrders(false);
-    }
-  }
-
-  async function loadOrders() {
-    if (showOrders) {
-      setShowOrders(false);
-      return;
-    }
-
-    if (orders !== null) {
-      setShowOrders(true);
-      return;
-    }
-
-    setError('');
-
-    const {
-      data: {session: currentSession},
-    } = await supabase.auth.getSession();
-
-    if (!currentSession) {
-      setError('You must sign in first.');
-      return;
-    }
-
-    try {
-      const data = await fetchData('/api/v1/orders', {
-        headers: {
-          Authorization: `Bearer ${currentSession.access_token}`,
-        },
-      });
-
-      setOrders(data);
-      setShowOrders(true);
-    } catch (requestError) {
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : 'Could not load orders',
-      );
     }
   }
 
@@ -274,44 +229,13 @@ function SignInMenu() {
             >
               Sign out
             </button>
-            <button
-              type="button"
-              onClick={loadOrders}
+            <Link
+              to="/account"
               className="cursor-pointer rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
             >
-              {showOrders ? 'Hide my orders' : 'Load my orders'}
-            </button>
+              Account Settings
+            </Link>
           </div>
-
-          {showOrders && orders !== null && (
-            <section className="mt-4 border-t border-stone-100 pt-3">
-              <h3 className="mb-2 text-sm font-semibold text-stone-900">
-                My orders
-              </h3>
-              {orders.length === 0 ? (
-                <p className="text-sm text-stone-500">No orders yet.</p>
-              ) : (
-                <ul className="max-h-60 space-y-2 overflow-y-auto pr-1 text-sm">
-                  {orders.map((order) => (
-                    <li
-                      key={order.order_id}
-                      className="rounded-lg border border-stone-200 bg-stone-50 p-2.5"
-                    >
-                      <div className="font-medium text-stone-900">
-                        Order #{order.order_id} — {order.date}
-                      </div>
-                      <p className="mt-1 text-stone-600">
-                        {order.order_detail || 'No details'}
-                      </p>
-                      <p className="mt-1 text-xs text-stone-500">
-                        Status: {order.order_status ?? 'Not set'}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
 
           {error && (
             <p role="alert" className="mt-3 text-sm text-red-600">
