@@ -25,6 +25,30 @@ const listAddressesByUserId = async (client, userId) => {
   return data;
 };
 
+const findAddressByIdForUser = async (client, userId, id) => {
+  const {data, error} = await client
+    .from(TABLE)
+    .select('id, address, postal_code, city, country')
+    .eq('id', id)
+    .eq('user_id', userId)
+    .eq('active', true)
+    .maybeSingle();
+
+  if (error) throw dbError(error, 'Could not load delivery address');
+  return data;
+};
+
+const findAddressById = async (client, id) => {
+  const {data, error} = await client
+    .from(TABLE)
+    .select('id, address, postal_code, city, country')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) throw dbError(error, 'Could not load restaurant address');
+  return data;
+};
+
 const addAddress = async (client, userId, address) => {
   const {data, error} = await client
     .from(TABLE)
@@ -63,4 +87,11 @@ const deactivateAddress = async (client, userId, id) => {
   return data;
 };
 
-export {listAddressesByUserId, addAddress, modifyAddress, deactivateAddress};
+export {
+  listAddressesByUserId,
+  findAddressByIdForUser,
+  findAddressById,
+  addAddress,
+  modifyAddress,
+  deactivateAddress,
+};

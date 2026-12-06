@@ -32,6 +32,9 @@ const validateNewOrder = [
       return new Set(ids).size === ids.length;
     })
     .withMessage('Each product may appear only once'),
+  body('fulfillment').isObject(),
+  body('fulfillment.method').isIn(['Eat In', 'Delivery']),
+  body('fulfillment.address_id').isInt({min: 1}).toInt(),
   validationErrors,
 ];
 

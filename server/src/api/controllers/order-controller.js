@@ -5,8 +5,13 @@ import {
   modifyOrderStatus,
 } from '../models/order-model.js';
 import {findProductsByIds} from '../models/product-model.js';
+import {
+  findAddressById,
+  findAddressByIdForUser,
+} from '../models/address-model.js';
 import {findProfileByAuthId} from '../models/user-model.js';
 import {httpError} from '../../utils/http-error.js';
+import {serviceClient} from '../../utils/supabase.js';
 
 const getProfileOrFail = async (res) => {
   const profile = await findProfileByAuthId(
@@ -29,7 +34,24 @@ const getAllOrders = async (req, res) => {
 const postOrder = async (req, res, next) => {
   const client = res.locals.supabase;
   const requestedItems = req.body.items;
+  const {method, address_id: requestedAddressId} = req.body.fulfillment;
   const profile = await getProfileOrFail(res);
+
+  let address;
+  let addressId = requestedAddressId;
+  if (method === 'Delivery') {
+    address = await findAddressByIdForUser(
+      client,
+      profile.user_id,
+      requestedAddressId,
+    );
+    if (!address) throw httpError(404, 'Delivery address not found');
+  } else {
+    addressId = 1;
+    if (!serviceClient) throw httpError(503, 'Ordering is not configured');
+    address = await findAddressById(serviceClient, addressId);
+    if (!address) throw httpError(503, 'Restaurant address is not configured');
+  }
 
   // Prices always come from the database, never from the client
   const productIds = requestedItems.map((item) => item.product_id);
@@ -64,7 +86,18 @@ const postOrder = async (req, res, next) => {
   const order = await addOrder({
     user_id: profile.user_id,
     date: new Date().toISOString().slice(0, 10),
-    order_detail: JSON.stringify({items, total: totalCents / 100}),
+    order_detail: JSON.stringify({
+      items,
+      total: totalCents / 100,
+      method,
+      address_id: addressId,
+      address: {
+        address: address.address,
+        postal_code: address.postal_code,
+        city: address.city,
+        country: address.country,
+      },
+    }),
   });
   res.status(201).json(order);
 };
