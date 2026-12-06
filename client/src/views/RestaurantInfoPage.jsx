@@ -1,5 +1,8 @@
-import {useEffect, useState} from 'react';
+import {lazy, Suspense, useEffect, useState} from 'react';
 import {supabase} from '../lib/supabaseClient';
+import NearbyPublicTransit from '../components/NearbyPublicTransit.jsx';
+
+const RestaurantMap = lazy(() => import('../components/RestaurantMap.jsx'));
 
 const weekdays = [
   'Monday',
@@ -99,23 +102,39 @@ function RestaurantInfoPage() {
       <section className="rounded-xl border border-ink/15 bg-surface p-6 shadow-sm">
         <h2 className="mb-4 text-xl font-bold text-accent">Contact</h2>
 
-        <address className="space-y-2 not-italic text-ink/80">
-          <p>Leiritie 6, 01600 Vantaa</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div>
+            <address className="space-y-2 not-italic text-ink/80">
+              <p>Leiritie 6, 01600 Vantaa</p>
 
-          <a
-            href="tel:+358406874365"
-            className="block text-ink underline-offset-4 hover:underline"
-          >
-            040 687 4365
-          </a>
+              <a
+                href="tel:+358406874365"
+                className="block text-ink underline-offset-4 hover:underline"
+              >
+                040 687 4365
+              </a>
 
-          <a
-            href="mailto:raffiala@restaurant.com"
-            className="block text-ink underline-offset-4 hover:underline"
+              <a
+                href="mailto:raffiala@restaurant.com"
+                className="block text-ink underline-offset-4 hover:underline"
+              >
+                raffiala@restaurant.com
+              </a>
+            </address>
+            <NearbyPublicTransit />
+          </div>
+
+          <Suspense
+            fallback={
+              <div
+                className="h-72 w-full animate-pulse rounded-lg bg-ink/10"
+                aria-label="Loading map"
+              />
+            }
           >
-            raffiala@restaurant.com
-          </a>
-        </address>
+            <RestaurantMap />
+          </Suspense>
+        </div>
       </section>
     </main>
   );

@@ -38,6 +38,7 @@ VITE_SUPABASE_ANON_KEY=...
 SUPABASE_URL=...
 SUPABASE_ANON_KEY=...
 SUPABASE_SERVICE_ROLE_KEY=...   # salainen avain, tarvitaan tilausten luontiin
+DIGITRANSIT_DEVELOPER_API=...   # salainen Digitransit-avain, julkisen liikenteen tietoihin
 ```
 
 ## Ajaminen
@@ -59,6 +60,7 @@ npm run lint
 | `POST /products`, `PUT/DELETE /products/:id`     | admin                |
 | `GET /lunch-menu?date=YYYY-MM-DD&category=...`   | kaikki               |
 | `POST /lunch-menu`, `PUT/DELETE /lunch-menu/:id` | admin                |
+| `GET /public-transit`                            | kaikki                |
 | `GET /orders`, `POST /orders`                    | kirjautunut käyttäjä |
 | `GET /orders/admin`, `PATCH /orders/:id/status`  | admin                |
 
