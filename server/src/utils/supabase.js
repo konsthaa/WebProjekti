@@ -43,4 +43,23 @@ const createUserClient = (accessToken) =>
     },
   });
 
-export {supabase, createUserClient};
+// The service role key bypasses RLS: server only, never in the client or git
+const serviceRoleKey = useDevDb
+  ? process.env.DEV_SUPABASE_SERVICE_ROLE_KEY
+  : process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+const serviceClient = serviceRoleKey
+  ? createClient(supabaseUrl, serviceRoleKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+        detectSessionInUrl: false,
+      },
+    })
+  : null;
+
+if (!serviceClient) {
+  console.warn('Service role key is missing: orders cannot be created');
+}
+
+export {supabase, createUserClient, serviceClient};

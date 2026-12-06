@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Route, Routes, useNavigate} from 'react-router-dom';
+import Home from './views/Home';
 import Header from './components/Header';
 import LunchMenu from './components/LunchMenu';
 import MenuPage from './views/MenuPage';
@@ -73,20 +74,18 @@ function App() {
       <Header cartCount={cartCount} onOpenCart={() => navigate('/cart')} />
 
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route
-          path="/"
+          path="/menu"
           element={
             <MenuPage cart={cart} setCart={setCart} addToCart={addToCart} />
           }
         />
-        <Route path="/lunch-menu"
-          element={<LunchMenu />} />
+        <Route path="/lunch-menu" element={<LunchMenu />} />
 
-        <Route path="/lunch-menu/"
-          element={<LunchMenu />} />
+        <Route path="/lunch-menu/" element={<LunchMenu />} />
 
-        <Route path="/restaurant"
-          element={<RestaurantInfoPage />} />
+        <Route path="/restaurant" element={<RestaurantInfoPage />} />
 
         <Route
           path="/cart"

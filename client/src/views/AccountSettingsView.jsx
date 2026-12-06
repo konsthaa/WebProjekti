@@ -3,11 +3,11 @@ import {Navigate} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
 import {fetchData} from '../utils/fetchData';
 
-const fieldClassName = 'grid gap-1 text-sm font-medium text-stone-700';
+const fieldClassName = 'grid gap-1 text-sm font-medium text-ink/80';
 const inputBaseClassName =
-  'w-full rounded-lg border px-3 py-2 text-base font-normal focus:border-stone-500 focus:outline-none sm:text-sm';
-const editableInputClassName = `${inputBaseClassName} border-stone-300 bg-white text-stone-900`;
-const readOnlyInputClassName = `${inputBaseClassName} cursor-not-allowed border-stone-200 bg-stone-100 text-stone-500`;
+  'w-full rounded-lg border px-3 py-2 text-base font-normal focus:border-accent focus:outline-none';
+const editableInputClassName = `${inputBaseClassName} border-ink/20 bg-canvas text-ink`;
+const readOnlyInputClassName = `${inputBaseClassName} cursor-not-allowed border-ink/10 bg-surface text-ink/60`;
 
 function AccountSettingsView() {
   const [session, setSession] = useState(null);
@@ -243,7 +243,8 @@ function AccountSettingsView() {
         .maybeSingle();
 
       if (profileError) throw profileError;
-      if (!data) throw new Error('Could not find your account profile to update.');
+      if (!data)
+        throw new Error('Could not find your account profile to update.');
 
       setProfile((currentProfile) => ({
         ...currentProfile,
@@ -279,19 +280,19 @@ function AccountSettingsView() {
   }
 
   if (loading) {
-    return <p className="text-stone-600">Loading account settings…</p>;
+    return <p className="text-ink/70">Loading account settings…</p>;
   }
 
   if (!session) return <Navigate to="/" replace />;
 
   return (
     <main className="mx-auto max-w-2xl">
-      <h1 className="mb-6 text-2xl font-bold text-stone-900">
+      <h1 className="mb-6 text-2xl font-bold text-ink">
         Account Settings
       </h1>
 
       {error && (
-        <p role="alert" className="mb-4 text-sm text-red-600">
+        <p role="alert" className="mb-4 text-sm text-red-300">
           {error}
         </p>
       )}
@@ -331,8 +332,8 @@ function AccountSettingsView() {
               />
             </label>
 
-            <div className="space-y-4 border-t border-stone-200 pt-5">
-              <h2 className="text-lg font-semibold text-stone-900">
+            <div className="space-y-4 border-t border-ink/15 pt-5">
+              <h2 className="text-lg font-semibold text-accent">
                 Change password
               </h2>
               <label className={fieldClassName}>
@@ -373,43 +374,43 @@ function AccountSettingsView() {
               <button
                 type="submit"
                 disabled={saving}
-                className="cursor-pointer rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-stone-800 disabled:cursor-wait disabled:opacity-60"
+                className="cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60"
               >
                 {saving ? 'Saving…' : 'Save changes'}
               </button>
               {updated && (
-                <p role="status" className="mt-3 text-sm text-emerald-700">
+                <p role="status" className="mt-3 text-sm text-emerald-300">
                   Account information updated
                 </p>
               )}
             </div>
           </form>
 
-          <section className="mt-8 space-y-5 border-t border-stone-200 pt-6">
+          <section className="mt-8 space-y-5 border-t border-ink/15 pt-6">
             <div>
-              <h2 className="text-xl font-semibold text-stone-900">
+              <h2 className="text-xl font-semibold text-accent">
                 Addresses
               </h2>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-ink/70">
                 Manage the addresses saved to your account.
               </p>
             </div>
 
             {addressError && (
-              <p role="alert" className="text-sm text-red-600">
+              <p role="alert" className="text-sm text-red-300">
                 {addressError}
               </p>
             )}
             {addressMessage && (
-              <p role="status" className="text-sm text-emerald-700">
+              <p role="status" className="text-sm text-emerald-300">
                 {addressMessage}
               </p>
             )}
 
             {addressesLoading ? (
-              <p className="text-sm text-stone-600">Loading addresses…</p>
+              <p className="text-sm text-ink/70">Loading addresses…</p>
             ) : addresses.length === 0 ? (
-              <p className="text-sm text-stone-600">
+              <p className="text-sm text-ink/70">
                 You have no active addresses.
               </p>
             ) : (
@@ -417,9 +418,9 @@ function AccountSettingsView() {
                 {addresses.map((savedAddress) => (
                   <li
                     key={savedAddress.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 p-4"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink/15 bg-surface p-4"
                   >
-                    <div className="text-sm text-stone-800">
+                    <div className="text-sm text-ink/80">
                       <p className="font-medium">{savedAddress.address}</p>
                       <p>
                         {savedAddress.postal_code} {savedAddress.city}
@@ -430,7 +431,7 @@ function AccountSettingsView() {
                       type="button"
                       disabled={deactivatingAddressId === savedAddress.id}
                       onClick={() => handleDeactivateAddress(savedAddress.id)}
-                      className="cursor-pointer rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-60"
+                      className="cursor-pointer rounded-lg border border-ink/20 px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:bg-canvas disabled:cursor-wait disabled:opacity-60"
                     >
                       {deactivatingAddressId === savedAddress.id
                         ? 'Deactivating…'
@@ -442,7 +443,7 @@ function AccountSettingsView() {
             )}
 
             <form onSubmit={handleAddAddress} className="space-y-4">
-              <h3 className="text-lg font-semibold text-stone-900">
+              <h3 className="text-lg font-semibold text-accent">
                 Add an address
               </h3>
               <label className={fieldClassName}>
@@ -512,7 +513,7 @@ function AccountSettingsView() {
               <button
                 type="submit"
                 disabled={addressSaving}
-                className="cursor-pointer rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-stone-800 disabled:cursor-wait disabled:opacity-60"
+                className="cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60"
               >
                 {addressSaving ? 'Adding…' : 'Add address'}
               </button>

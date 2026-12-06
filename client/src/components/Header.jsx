@@ -34,7 +34,7 @@ function Header({cartCount = 0}) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:flex-nowrap md:px-6">
         <Link
           to="/"
-          aria-label="Bistro Liekki etusivu"
+          aria-label="RaffiAla home"
           className="whitespace-nowrap text-lg font-bold text-ink transition-colors hover:text-ink/80"
         >
           RaffiAla
@@ -44,7 +44,7 @@ function Header({cartCount = 0}) {
           <Link className={headerLinkClass} to="/restaurant">
             Info
           </Link>
-          <Link className={headerLinkClass} to="/#menu">
+          <Link className={headerLinkClass} to="/menu">
             Menu
           </Link>
           <Link className={headerLinkClass} to="/lunch-menu">

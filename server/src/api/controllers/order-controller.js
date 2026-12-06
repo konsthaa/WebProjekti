@@ -61,7 +61,7 @@ const postOrder = async (req, res, next) => {
     });
   }
 
-  const order = await addOrder(client, {
+  const order = await addOrder({
     user_id: profile.user_id,
     date: new Date().toISOString().slice(0, 10),
     order_detail: JSON.stringify({items, total: totalCents / 100}),

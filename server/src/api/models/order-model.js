@@ -1,4 +1,5 @@
-import {dbError} from '../../utils/http-error.js';
+import {dbError, httpError} from '../../utils/http-error.js';
+import {serviceClient} from '../../utils/supabase.js';
 
 const TABLE = 'ORDERS';
 const COLUMNS = 'order_id, date, order_detail, order_status';
@@ -24,8 +25,11 @@ const listAllOrders = async (client) => {
   return data;
 };
 
-const addOrder = async (client, order) => {
-  const {data, error} = await client
+// Users have no insert right on ORDERS, so only the server can create orders
+const addOrder = async (order) => {
+  if (!serviceClient) throw httpError(503, 'Ordering is not configured');
+
+  const {data, error} = await serviceClient
     .from(TABLE)
     .insert(order)
     .select(COLUMNS)

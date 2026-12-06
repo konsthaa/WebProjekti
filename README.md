@@ -37,9 +37,8 @@ VITE_SUPABASE_ANON_KEY=...
 ```text
 SUPABASE_URL=...
 SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...   # salainen avain, tarvitaan tilausten luontiin
 ```
-
-Älä commitoi `.env`-tiedostoja. Service-role-avainta ei koskaan laiteta frontendiin.
 
 ## Ajaminen
 
@@ -53,15 +52,15 @@ npm run lint
 
 ## API (`/api/v1`)
 
-| Reitti | Kuka |
-|---|---|
-| `GET /health` | kaikki |
-| `GET /products` | kaikki |
-| `POST /products`, `PUT/DELETE /products/:id` | admin |
-| `GET /lunch-menu?date=YYYY-MM-DD&category=...` | kaikki |
-| `POST /lunch-menu`, `PUT/DELETE /lunch-menu/:id` | admin |
-| `GET /orders`, `POST /orders` | kirjautunut käyttäjä |
-| `GET /orders/admin`, `PATCH /orders/:id/status` | admin |
+| Reitti                                           | Kuka                 |
+| ------------------------------------------------ | -------------------- |
+| `GET /health`                                    | kaikki               |
+| `GET /products`                                  | kaikki               |
+| `POST /products`, `PUT/DELETE /products/:id`     | admin                |
+| `GET /lunch-menu?date=YYYY-MM-DD&category=...`   | kaikki               |
+| `POST /lunch-menu`, `PUT/DELETE /lunch-menu/:id` | admin                |
+| `GET /orders`, `POST /orders`                    | kirjautunut käyttäjä |
+| `GET /orders/admin`, `PATCH /orders/:id/status`  | admin                |
 
 Autentikointi: `Authorization: Bearer <Supabase access token>`. Virheet palautuvat muodossa `{"error": {"message": "...", "status": 400}}`.
 
