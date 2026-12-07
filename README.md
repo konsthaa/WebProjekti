@@ -1,71 +1,81 @@
-# Ohtu Web – Lounasravintola
+# Ohtu Web – lounasravintola
 
-React/Vite-frontend ja Express-backend, tietokantana Supabase. Tarkoitus ajaa Azuressa yhtenä Node-sovelluksena: Express palvelee sekä `/api/v1` -rajapinnan että valmiiksi buildatun frontendin.
+Ravintolan verkkosovellus, jossa asiakkaat voivat selata ruokalistaa ja lounaslistaa, tehdä tilauksia sekä hallita käyttäjätiliään ja osoitteitaan. Sovellus näyttää myös ravintolan tiedot, aukioloajat ja lähialueen julkisen liikenteen yhteydet.
+
+Frontend on React-sovellus, joka käyttää Viteä, React Routeria ja Tailwind CSS:ää. Express-palvelin tarjoaa `/api/v1`-rajapinnan ja palvelee tuotantokäytössä myös frontendin buildatun version. Tiedot ja käyttäjätunnistus tallennetaan Supabaseen.
 
 ## Rakenne
 
 ```text
-client/                 React-sovellus (Vite, Tailwind, react-router)
-  src/components/       UI-komponentit
-  src/views/            sivut
-  src/hooks/            omat hookit (apiHooks.js)
-  src/utils/            apufunktiot (fetchData.js)
+client/
+  src/components/       Käyttöliittymän komponentit, myös ylläpitonäkymät
+  src/views/            Sovelluksen sivut
+  src/hooks/            Omat hookit
+  src/utils/            Apufunktiot
   src/lib/              Supabase-client
 server/
-  src/app.js            Express-sovellus, käynnistys
-  src/api/index.js      /api/v1 -pääreititin
-  src/api/routes/       reitit (product, order, lunch-menu)
-  src/api/controllers/  pyyntöjen käsittely
+  src/app.js            Express-palvelin ja frontendin tarjoilu
+  src/api/routes/       API-reitit
+  src/api/controllers/  Pyyntöjen käsittely
   src/api/models/       Supabase-kyselyt
-  src/middlewares/      authentication, authorization, error-handlers
-  src/utils/            supabase-client, http-error
+  src/middlewares/      Tunnistautuminen, käyttöoikeudet ja virheenkäsittely
+database/
+  database-schema.sql    Koko skeema uudelle Supabase-projektille
+  migrations/           Tietokannan migraatiot
 ```
 
-Tiedostonimet ovat kebab-case (`lunch-menu-router.js`), samoin kuin kurssin esimerkkirepoissa.
+## Käyttöönotto
 
-## Asetukset
+Asenna riippuvuudet projektin juurihakemistossa:
 
-`client/.env` (julkiset arvot):
+```bash
+npm install
+```
+
+Luo asetustiedostot esimerkkipohjista:
 
 ```text
-VITE_SUPABASE_URL=...
-VITE_SUPABASE_ANON_KEY=...
+client/.env.sample  -> client/.env
+server/.env.sample  -> server/.env
 ```
 
-`server/.env`:
+Täytä Supabase-projektin osoite ja avaimet molempiin tiedostoihin. Frontend käyttää Supabasen julkaistavaa avainta. Palvelimen `SUPABASE_SERVICE_ROLE_KEY` on salainen: pidä se vain palvelimen asetuksissa äläkä lisää sitä frontendin asetuksiin tai versionhallintaan. Jos käytät kehitystietokantaa, aseta sekä frontendissä `VITE_USE_DEV_DB=true` että palvelimella `USE_DEV_DB=true` ja täytä vastaavat `VITE_DEV_*`- ja `DEV_*`-arvot.
 
-```text
-SUPABASE_URL=...
-SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...   # salainen avain, tarvitaan tilausten luontiin
-DIGITRANSIT_DEVELOPER_API=...   # salainen Digitransit-avain, julkisen liikenteen tietoihin
-```
+Julkisen liikenteen reitti tarvitsee palvelimen asetuksen `DIGITRANSIT_DEVELOPER_API`.
+
+Luo tyhjässä Supabase-projektissa tietokanta suorittamalla `database/database-schema.sql` SQL Editorissa. Tiedosto luo taulut, käyttöoikeudet, RLS-käytännöt, uuden käyttäjän triggerin ja oletusaukioloajat. Luo käyttäjä Supabase Authin kautta ja vaihda ylläpitäjäksi tarkoitetun käyttäjän rooli tiedoston lopussa olevalla SQL-komennolla.
+
+`database/migrations/` sisältää aiempaan skeemaan tehtyjen muutosten migraatiot. Niitä käytetään olemassa olevan tietokannan päivittämiseen; uuteen tietokantaan riittää koottu skeematiedosto.
 
 ## Ajaminen
 
 ```bash
-npm install
-npm run dev      # backend (3000) + Vite dev server, /api proxytetään backendille
-npm run build    # tuottaa client/dist
-npm start        # tuotanto: Express palvelee API:n ja client/dist:n
-npm run lint
+npm run dev      # Express (http://localhost:3000) ja Vite-kehityspalvelin
+npm run build    # frontendin tuotantobuildi hakemistoon client/dist
+npm start        # Express palvelee API:n ja client/dist:n
+npm run lint     # ESLint
 ```
 
-## API (`/api/v1`)
+Vite välittää kehitystilassa `/api`-pyynnöt Express-palvelimelle. Tuotantokäynnistystä varten suorita ensin `npm run build`. Palvelin käyttää `PORT`-ympäristömuuttujaa, jos se on asetettu; oletusportti on `3000`.
 
-| Reitti                                           | Kuka                 |
-| ------------------------------------------------ | -------------------- |
-| `GET /health`                                    | kaikki               |
-| `GET /products`                                  | kaikki               |
-| `POST /products`, `PUT/DELETE /products/:id`     | admin                |
-| `GET /lunch-menu?date=YYYY-MM-DD&category=...`   | kaikki               |
-| `POST /lunch-menu`, `PUT/DELETE /lunch-menu/:id` | admin                |
-| `GET /public-transit`                            | kaikki                |
-| `GET /orders`, `POST /orders`                    | kirjautunut käyttäjä |
-| `GET /orders/admin`, `PATCH /orders/:id/status`  | admin                |
+## API
 
-Autentikointi: `Authorization: Bearer <Supabase access token>`. Virheet palautuvat muodossa `{"error": {"message": "...", "status": 400}}`.
+Kaikki reitit alkavat osoitteella `/api/v1`. Julkisia reittejä voi käyttää ilman kirjautumista. Kirjautumista vaativat reitit hyväksyvät Supabase access tokenin otsakkeessa `Authorization: Bearer <token>`. Ylläpidon reitit vaativat lisäksi ylläpitäjän käyttöoikeuden.
 
-## Tilauksen teko
+| Reitti | Käyttöoikeus |
+| --- | --- |
+| `GET /health` | Julkinen |
+| `GET /products` | Julkinen |
+| `GET /products/admin` | Ylläpitäjä |
+| `POST /products`, `PUT /products/:id`, `DELETE /products/:id` | Ylläpitäjä |
+| `GET /lunch-menu?date=YYYY-MM-DD&category=...` | Julkinen |
+| `POST /lunch-menu`, `PUT /lunch-menu/:id`, `DELETE /lunch-menu/:id` | Ylläpitäjä |
+| `GET /opening-hours` | Julkinen |
+| `PUT /opening-hours/:day` | Ylläpitäjä |
+| `GET /public-transit` | Julkinen |
+| `GET /addresses`, `POST /addresses`, `PUT /addresses/:id`, `DELETE /addresses/:id` | Kirjautunut käyttäjä, omat osoitteet |
+| `GET /orders` | Kirjautunut käyttäjä, omat tilaukset |
+| `POST /orders` | Kirjautunut käyttäjä |
+| `GET /orders/admin`, `PATCH /orders/:id/status` | Ylläpitäjä |
 
-Klikkaa tuotteen "add to cart" → sivun alalaidassa "place order" → esim. "Order #5 placed". Tilauksen JSON näkyy devtoolsissa: Network → Fetch/XHR → `orders`.
+API-virheiden vastausmuoto on `{"error": {"message": "...", "status": 400}}`.
