@@ -6,7 +6,7 @@ export function useCreateOrder() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const createOrder = async (items, token) => {
+  const createOrder = async (items, token, fulfillment) => {
     setLoading(true);
     setError(null);
 
@@ -33,7 +33,7 @@ export function useCreateOrder() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${authToken}`,
         },
-        body: JSON.stringify({items}),
+        body: JSON.stringify({items, fulfillment}),
       });
 
       return data;

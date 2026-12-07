@@ -54,6 +54,35 @@ function OrderDetails({orderDetail}) {
 
   return (
     <div className="mt-3">
+      {details?.method && (
+        <div className="mb-3 text-sm text-ink/80">
+          <p>
+            <span className="font-semibold">Method:</span> {details.method}
+          </p>
+          {details.address && (
+            <p>
+              <span className="font-semibold">Address:</span>{' '}
+              {typeof details.address === 'string'
+                ? details.address
+                : [
+                    details.address.address,
+                    [details.address.postal_code, details.address.city]
+                      .filter(Boolean)
+                      .join(' '),
+                    details.address.country,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+            </p>
+          )}
+          {!details.address && details.address_id != null && (
+            <p>
+              <span className="font-semibold">Address:</span> #
+              {details.address_id}
+            </p>
+          )}
+        </div>
+      )}
       <h3 className="text-sm font-semibold text-ink">Items</h3>
       <ul className="mt-1 space-y-1 text-sm text-ink/70">
         {items.map((item, index) => (
