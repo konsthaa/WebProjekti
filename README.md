@@ -58,6 +58,10 @@ npm run lint     # ESLint
 
 Vite välittää kehitystilassa `/api`-pyynnöt Express-palvelimelle. Tuotantokäynnistystä varten suorita ensin `npm run build`. Palvelin käyttää `PORT`-ympäristömuuttujaa, jos se on asetettu; oletusportti on `3000`.
 
+## Hakukoneoptimointi
+
+Frontendin perustiedot ja sosiaalisen median metatiedot ovat tiedostossa `client/index.html`. Tiedosto `client/public/robots.txt` sallii julkisten sivujen indeksoinnin ja rajaa pois tilin, ostoskorin, tilausten ja API:n polut. Aseta mahdollinen canonical-osoite ja sivustokartta vasta, kun julkinen verkkotunnus on tiedossa.
+
 ## API
 
 Kaikki reitit alkavat osoitteella `/api/v1`. Julkisia reittejä voi käyttää ilman kirjautumista. Kirjautumista vaativat reitit hyväksyvät Supabase access tokenin otsakkeessa `Authorization: Bearer <token>`. Ylläpidon reitit vaativat lisäksi ylläpitäjän käyttöoikeuden.
