@@ -39,7 +39,7 @@ export function useCreateOrder() {
       }
 
       if (!authToken) {
-        throw new Error('Kirjaudu sisään tehdäksesi tilauksen.');
+        throw new Error('Sign in to order');
       }
 
       const data = await fetchData('/api/v1/orders', {

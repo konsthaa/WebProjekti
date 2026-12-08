@@ -84,18 +84,29 @@ function SignInMenu() {
     event.preventDefault();
     setError('');
     setMessage('');
+    const normalizedEmail = email.trim().toLowerCase();
 
     const result =
       mode === 'register'
         ? await supabase.auth.signUp({
-            email,
+            email: normalizedEmail,
             password,
             options: {data: {username, name}},
           })
-        : await supabase.auth.signInWithPassword({email, password});
+        : await supabase.auth.signInWithPassword({
+            email: normalizedEmail,
+            password,
+          });
 
     if (result.error) {
       setError(result.error.message);
+    } else if (
+      mode === 'register' &&
+      result.data?.user &&
+      Array.isArray(result.data.user.identities) &&
+      result.data.user.identities.length === 0
+    ) {
+      setError('An account with this email already exists.');
     } else if (mode === 'register' && !result.data.session) {
       setMessage('Check your email to confirm your account, then sign in.');
     } else if (mode === 'register') {

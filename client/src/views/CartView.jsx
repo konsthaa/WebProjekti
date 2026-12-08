@@ -170,7 +170,7 @@ const CartView = ({
           </p>
         )}
         <p className="mb-6 text-ink/70">Your cart is empty.</p>
-        <Link to="/" className="btn-primary">
+        <Link to="/menu" className="btn-primary">
           Back to menu
         </Link>
       </div>
