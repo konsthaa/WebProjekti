@@ -9,6 +9,7 @@ import {
 import AdminLunchMenu from './AdminLunchMenu';
 import DayCard from './DayCard';
 import {DietLegend} from './DietBadges';
+import LunchInfo from './LunchInfo';
 
 function LunchMenu() {
   const [items, setItems] = useState([]);
@@ -103,6 +104,8 @@ function LunchMenu() {
           </div>
         </section>
       )}
+
+      {!loading && !errorMsg && <LunchInfo />}
     </main>
   );
 }
