@@ -24,7 +24,7 @@ function App() {
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  function addToCart(product) {
+  function addToCart(product, quantity = 1) {
     setCart((currentCart) => {
       const existing = currentCart.find(
         (item) => item.product.product_id === product.product_id,
@@ -33,12 +33,12 @@ function App() {
       if (existing) {
         return currentCart.map((item) =>
           item.product.product_id === product.product_id
-            ? {...item, quantity: item.quantity + 1}
+            ? {...item, quantity: item.quantity + quantity}
             : item,
         );
       }
 
-      return [...currentCart, {product, quantity: 1}];
+      return [...currentCart, {product, quantity}];
     });
   }
 

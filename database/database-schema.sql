@@ -13,6 +13,10 @@ create table public."USERS" (
   auth_user_id uuid not null unique references auth.users(id)
 );
 
+-- Email addresses are unique regardless of capitalization.
+create unique index users_email_normalized_key
+  on public."USERS" (lower(email));
+
 create table public."ADDRESSES" (
   id bigint generated always as identity primary key,
   address varchar not null,
