@@ -84,12 +84,36 @@ function MenuPage({addToCart}) {
     return groups;
   }, {});
 
+  const categories = Object.keys(groupedProducts);
+  // Index-based ids stay valid for any category name (ä, ö, spaces...)
+  const categoryId = (index) => `menu-category-${index}`;
+
   return (
     <main>
       <AdminProducts
         onChanged={() => setRefreshKey((current) => current + 1)}
       />
       {products.length > 0 && <DietLegend />}
+
+      {categories.length > 1 && (
+        <nav
+          aria-label="Menu categories"
+          className="sticky top-0 z-10 mb-6 bg-canvas/95 py-3 backdrop-blur"
+        >
+          <ul className="flex gap-2 overflow-x-auto whitespace-nowrap sm:flex-wrap">
+            {categories.map((category, index) => (
+              <li key={category}>
+                <a
+                  href={`#${categoryId(index)}`}
+                  className="inline-block rounded-full border border-ink/20 px-3 py-1 text-sm text-ink/80 transition-colors hover:border-accent hover:text-ink focus-visible:border-accent"
+                >
+                  {category}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <section id="menu">
         {loading ? (
@@ -102,8 +126,12 @@ function MenuPage({addToCart}) {
           <p>No products found.</p>
         ) : (
           Object.entries(groupedProducts).map(
-            ([category, categoryProducts]) => (
-              <section key={category} className="mb-8">
+            ([category, categoryProducts], index) => (
+              <section
+                key={category}
+                id={categoryId(index)}
+                className="mb-8 scroll-mt-16"
+              >
                 <h2>{category}</h2>
                 <ul className="space-y-3">
                   {categoryProducts.map((product) => (
