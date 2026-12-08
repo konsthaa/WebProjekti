@@ -9,6 +9,11 @@ const inputBaseClassName =
 const editableInputClassName = `${inputBaseClassName} border-ink/20 bg-canvas text-ink`;
 const readOnlyInputClassName = `${inputBaseClassName} cursor-not-allowed border-ink/10 bg-surface text-ink/60`;
 
+/**
+ * Displays and updates the signed-in user's profile and saved addresses.
+ *
+ * @returns {JSX.Element} The account settings page.
+ */
 function AccountSettingsView() {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState({username: '', name: '', email: ''});

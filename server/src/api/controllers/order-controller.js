@@ -22,15 +22,37 @@ const getProfileOrFail = async (res) => {
   return profile;
 };
 
+/**
+ * Returns orders belonging to the authenticated user.
+ *
+ * @param {Request} req - Authenticated API request.
+ * @param {Response} res - API response with the user client.
+ * @returns {Promise<void>}
+ */
 const getMyOrders = async (req, res) => {
   const profile = await getProfileOrFail(res);
   res.json(await listOrdersByUserId(res.locals.supabase, profile.user_id));
 };
 
+/**
+ * Returns all orders for administrative use.
+ *
+ * @param {Request} req - Authenticated admin request.
+ * @param {Response} res - API response with the admin client.
+ * @returns {Promise<void>}
+ */
 const getAllOrders = async (req, res) => {
   res.json(await listAllOrders(res.locals.supabase));
 };
 
+/**
+ * Creates an order for the authenticated user.
+ *
+ * @param {Request} req - Request containing items and fulfillment.
+ * @param {Response} res - API response.
+ * @param {NextFunction} next - Express error handler.
+ * @returns {Promise<void>}
+ */
 const postOrder = async (req, res, next) => {
   const client = res.locals.supabase;
   const requestedItems = req.body.items;
@@ -102,6 +124,14 @@ const postOrder = async (req, res, next) => {
   res.status(201).json(order);
 };
 
+/**
+ * Changes an order's status.
+ *
+ * @param {Request} req - Request with order ID and new status.
+ * @param {Response} res - API response with the admin client.
+ * @param {NextFunction} next - Express error handler.
+ * @returns {Promise<void>}
+ */
 const patchOrderStatus = async (req, res, next) => {
   const order = await modifyOrderStatus(
     res.locals.supabase,

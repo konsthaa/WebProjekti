@@ -3,6 +3,11 @@ import {dbError} from '../../utils/http-error.js';
 
 const TABLE = 'PRODUCTS';
 
+/**
+ * Lists active products for the public menu.
+ *
+ * @returns {Promise<Array<Object>>} Active product records.
+ */
 const listActiveProducts = async () => {
   const {data, error} = await supabase
     .from(TABLE)
@@ -14,6 +19,12 @@ const listActiveProducts = async () => {
   return data;
 };
 
+/**
+ * Lists all products, including inactive products.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @returns {Promise<Array<Object>>} Product records.
+ */
 const listAllProducts = async (client) => {
   const {data, error} = await client
     .from(TABLE)
@@ -24,6 +35,13 @@ const listAllProducts = async (client) => {
   return data;
 };
 
+/**
+ * Loads product fields needed to validate order items.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {Array<string|number>} ids - Product IDs to retrieve.
+ * @returns {Promise<Array<Object>>} Matching product records.
+ */
 const findProductsByIds = async (client, ids) => {
   const {data, error} = await client
     .from(TABLE)
@@ -34,6 +52,13 @@ const findProductsByIds = async (client, ids) => {
   return data;
 };
 
+/**
+ * Inserts a product.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {Object} product - Product fields to save.
+ * @returns {Promise<Object>} The inserted product record.
+ */
 const addProduct = async (client, product) => {
   const {data, error} = await client
     .from(TABLE)
@@ -45,6 +70,14 @@ const addProduct = async (client, product) => {
   return data;
 };
 
+/**
+ * Updates a product by ID.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} id - Product ID.
+ * @param {Object} product - Fields to update.
+ * @returns {Promise<Object|null>} Updated product, or null if not found.
+ */
 const modifyProduct = async (client, id, product) => {
   const {data, error} = await client
     .from(TABLE)

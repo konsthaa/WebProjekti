@@ -5,6 +5,14 @@ const TABLE = 'LUNCH MENU';
 const COLUMNS =
   'product_id, name, price, category, date, Veg, Glut, Lacto, image_url';
 
+/**
+ * Lists lunch menu items, optionally filtered by date and category.
+ *
+ * @param {Object} [filters] - Optional selection filters.
+ * @param {string} [filters.date] - Menu date in YYYY-MM-DD format.
+ * @param {string} [filters.category] - Menu category.
+ * @returns {Promise<Array<Object>>} Matching lunch menu items.
+ */
 const listLunchMenuItems = async ({date, category} = {}) => {
   let query = supabase
     .from(TABLE)
@@ -21,6 +29,14 @@ const listLunchMenuItems = async ({date, category} = {}) => {
   return data;
 };
 
+/**
+ * Inserts a lunch menu item after normalizing its fields.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {Object} item - New lunch menu item.
+ * @returns {Promise<Object>} The inserted item.
+ * @throws {Error} If the item conflicts with an existing product ID or insert fails.
+ */
 const addLunchMenuItem = async (client, item) => {
   const payload = {
     name: item.name.trim(),
@@ -51,6 +67,14 @@ const addLunchMenuItem = async (client, item) => {
   return data;
 };
 
+/**
+ * Applies allowed field updates to a lunch menu item.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} productId - Lunch menu product ID.
+ * @param {Object} updates - Fields to update.
+ * @returns {Promise<Object|null>} Updated item, or null if not found.
+ */
 const modifyLunchMenuItem = async (client, productId, updates) => {
   const payload = {};
   for (const field of ['name', 'category']) {
@@ -75,6 +99,13 @@ const modifyLunchMenuItem = async (client, productId, updates) => {
   return data;
 };
 
+/**
+ * Deletes a lunch menu item by product ID.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} productId - Lunch menu product ID.
+ * @returns {Promise<Object|null>} Deleted item, or null if not found.
+ */
 const removeLunchMenuItem = async (client, productId) => {
   const {data, error} = await client
     .from(TABLE)

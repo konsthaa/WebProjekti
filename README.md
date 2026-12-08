@@ -54,9 +54,12 @@ npm run dev      # Express (http://localhost:3000) ja Vite-kehityspalvelin
 npm run build    # frontendin tuotantobuildi hakemistoon client/dist
 npm start        # Express palvelee API:n ja client/dist:n
 npm run lint     # ESLint
+npm run docs     # JSDoc HTML -dokumentaatio hakemistoon docs
 ```
 
 Vite välittää kehitystilassa `/api`-pyynnöt Express-palvelimelle. Tuotantokäynnistystä varten suorita ensin `npm run build`. Palvelin käyttää `PORT`-ympäristömuuttujaa, jos se on asetettu; oletusportti on `3000`.
+
+JSDoc-dokumentaation voi generoida asennuksen jälkeen komennolla `npm run docs`. Se käsittelee frontendin ja palvelimen JavaScript- ja JSX-lähdekoodin; HTML-aloitussivu luodaan tiedostoon `docs/index.html`.
 
 ## Hakukoneoptimointi
 

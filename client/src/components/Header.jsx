@@ -3,6 +3,13 @@ import {Link, NavLink} from 'react-router-dom';
 import SignInMenu from './SignInMenu';
 import {supabase} from '../lib/supabaseClient';
 
+/**
+ * Renders the site navigation and current-user sign-in controls.
+ *
+ * @param {Object} props
+ * @param {number} [props.cartCount=0] - Number of items currently in the cart.
+ * @returns {JSX.Element} The site header.
+ */
 function Header({cartCount = 0}) {
   const [session, setSession] = useState(null);
   // NavLink adds aria-current="page" to the active link by itself

@@ -11,6 +11,11 @@ import DayCard from './DayCard';
 import {DietLegend} from './DietBadges';
 import LunchInfo from './LunchInfo';
 
+/**
+ * Displays the daily lunch menu.
+ *
+ * @returns {JSX.Element} The lunch menu view.
+ */
 function LunchMenu() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);

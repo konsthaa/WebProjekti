@@ -19,6 +19,12 @@ const labelClassName = 'block text-sm font-medium text-ink/80';
 const buttonClassName =
   'rounded-md border border-ink/20 bg-surface px-3 py-2 font-medium text-ink hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60';
 
+/**
+ * Gets the current admin session's access token.
+ *
+ * @returns {Promise<string>} The Supabase access token.
+ * @throws {Error} If there is no active session or session retrieval fails.
+ */
 async function getAdminAccessToken() {
   const {
     data: {session},
@@ -30,6 +36,13 @@ async function getAdminAccessToken() {
   return session.access_token;
 }
 
+/**
+ * Provides the admin interface for creating and managing products.
+ *
+ * @param {Object} props
+ * @param {Function} props.onChanged - Called after a successful product change.
+ * @returns {JSX.Element|null} The admin controls, or nothing for non-admin users.
+ */
 function AdminProducts({onChanged}) {
   const [session, setSession] = useState(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);

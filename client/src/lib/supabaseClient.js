@@ -10,4 +10,9 @@ const supabaseAnonKey = useDevDb
   ? import.meta.env.VITE_DEV_SUPABASE_ANON_KEY
   : import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+/**
+ * Shared Supabase client configured from the active frontend environment.
+ *
+ * @type {SupabaseClient}
+ */
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
