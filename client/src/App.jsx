@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {Route, Routes, useNavigate} from 'react-router-dom';
 import Home from './views/Home';
 import Header from './components/Header';
+import Footer from './components/Footer';
 import LunchMenu from './components/LunchMenu';
 import MenuPage from './views/MenuPage';
 import CartView from './views/CartView';
@@ -75,37 +76,41 @@ function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-4 font-sans sm:px-6 sm:py-8">
-      <Header cartCount={cartCount} onOpenCart={() => navigate('/cart')} />
+    <div className="flex min-h-screen flex-col font-sans">
+      <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 sm:px-6 sm:py-8">
+        <Header cartCount={cartCount} onOpenCart={() => navigate('/cart')} />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route
-          path="/menu"
-          element={
-            <MenuPage cart={cart} setCart={setCart} addToCart={addToCart} />
-          }
-        />
-        <Route path="/lunch-menu" element={<LunchMenu />} />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/menu"
+            element={
+              <MenuPage cart={cart} setCart={setCart} addToCart={addToCart} />
+            }
+          />
+          <Route path="/lunch-menu" element={<LunchMenu />} />
 
-        <Route path="/lunch-menu/" element={<LunchMenu />} />
+          <Route path="/lunch-menu/" element={<LunchMenu />} />
 
-        <Route path="/restaurant" element={<RestaurantInfoPage />} />
+          <Route path="/restaurant" element={<RestaurantInfoPage />} />
 
-        <Route
-          path="/cart"
-          element={
-            <CartView
-              cart={cart}
-              updateQuantity={updateQuantity}
-              removeFromCart={removeFromCart}
-              clearCart={clearCart}
-            />
-          }
-        />
-        <Route path="/orders" element={<OrdersView />} />
-        <Route path="/account" element={<AccountSettingsView />} />
-      </Routes>
+          <Route
+            path="/cart"
+            element={
+              <CartView
+                cart={cart}
+                updateQuantity={updateQuantity}
+                removeFromCart={removeFromCart}
+                clearCart={clearCart}
+              />
+            }
+          />
+          <Route path="/orders" element={<OrdersView />} />
+          <Route path="/account" element={<AccountSettingsView />} />
+        </Routes>
+      </div>
+
+      <Footer />
     </div>
   );
 }
