@@ -1,14 +1,6 @@
 import {dbError} from '../../utils/http-error.js';
 
 /**
- * Finds the USERS row linked to a Supabase auth user.
- *
- * @param {object} client - Supabase client (user client)
- * @param {string} authUserId - Supabase auth user id
- * @param {string} columns - columns to select
- * @return {Promise<object|null>}
- */
-/**
  * Finds the application profile linked to a Supabase auth user.
  *
  * @param {SupabaseClient} client - Database client.

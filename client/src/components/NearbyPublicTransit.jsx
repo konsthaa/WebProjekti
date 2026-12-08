@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
 
 /**
- * Displays public transit routes and stops near the restaurant.
+ * Displays public transit line names near the restaurant.
  *
  * @returns {JSX.Element} Nearby public transit information.
  */

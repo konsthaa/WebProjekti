@@ -29,9 +29,9 @@ const query = `
 `;
 
 /**
- * Fetches nearby transit routes and stops from the Digitransit API.
+ * Fetches nearby bus and train line names from the Digitransit API.
  *
- * @returns {Promise<Array<Object>>} Nearby public transit data.
+ * @returns {Promise<{busLines: string[], trainLines: string[]}>} Nearby line names.
  * @throws {Error} If the external transit API request fails.
  */
 const getNearbyPublicTransit = async () => {

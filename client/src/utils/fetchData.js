@@ -5,7 +5,7 @@
  * @param {string} url - the url to fetch data from
  * @param {RequestInit} [options={}] - Fetch API request options.
  * @returns {Promise<*>} The decoded JSON response.
- * @throws {Error} If the response has a non-success status.
+ * @throws {Error} If the request fails or the response has a non-success status.
  */
 const fetchData = async (url, options = {}) => {
   const response = await fetch(url, options);

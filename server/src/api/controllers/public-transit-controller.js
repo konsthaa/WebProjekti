@@ -1,7 +1,7 @@
 import {getNearbyPublicTransit} from '../models/public-transit-model.js';
 
 /**
- * Returns transit routes and stops near the restaurant.
+ * Returns nearby bus and train line names.
  *
  * @param {Request} req - Incoming API request.
  * @param {Response} res - API response.

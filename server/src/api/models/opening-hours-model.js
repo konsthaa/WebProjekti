@@ -29,7 +29,7 @@ const listOpeningHours = async () => {
  * @param {boolean} hours.is_closed - Whether the restaurant is closed.
  * @param {string|null} hours.open - Opening time, or null when closed.
  * @param {string|null} hours.close - Closing time, or null when closed.
- * @returns {Promise<Object>} The updated opening-hours record.
+ * @returns {Promise<Object|null>} The updated record, or null if the day was not found.
  */
 const modifyOpeningHours = async (client, day, {is_closed, open, close}) => {
   const hours = is_closed

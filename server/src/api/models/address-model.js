@@ -54,7 +54,7 @@ const findAddressByIdForUser = async (client, userId, id) => {
 };
 
 /**
- * Finds an active address by its ID.
+ * Finds an address by ID if it is visible to the supplied database client.
  *
  * @param {SupabaseClient} client - Database client.
  * @param {string|number} id - Address ID.
@@ -91,7 +91,7 @@ const addAddress = async (client, userId, address) => {
 };
 
 /**
- * Updates an active address owned by a user.
+ * Updates an address owned by a user.
  *
  * @param {SupabaseClient} client - Database client.
  * @param {string|number} userId - Owner's profile ID.
@@ -118,7 +118,8 @@ const modifyAddress = async (client, userId, id, address) => {
  * @param {SupabaseClient} client - Database client.
  * @param {string|number} userId - Owner's profile ID.
  * @param {string|number} id - Address ID.
- * @returns {Promise<Object|null>} Updated address, or null if not found.
+ * @returns {Promise<Object|null>} Object containing the deactivated address ID,
+ *   or null if no active address was found.
  */
 const deactivateAddress = async (client, userId, id) => {
   const {data, error} = await client

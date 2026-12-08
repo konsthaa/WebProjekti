@@ -2,11 +2,9 @@ import {findProfileByAuthId} from '../api/models/user-model.js';
 import {httpError} from '../utils/http-error.js';
 
 /**
- * Allows only users whose USERS.role is 'admin'.
- * Must be used after authenticateToken.
- */
-/**
- * Allows the request to continue only when its authenticated profile is admin.
+ * Allows only authenticated users whose `USERS.role` is `admin` to continue.
+ *
+ * @remarks Must run after `authenticateToken`.
  *
  * @param {Request} req - Authenticated request.
  * @param {Response} res - Response containing auth context.

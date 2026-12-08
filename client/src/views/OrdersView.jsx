@@ -38,7 +38,7 @@ function compareNewestFirst(firstOrder, secondOrder) {
 /**
  * Converts stored order details into a displayable value.
  *
- * @param {string|Object} orderDetail - Serialized or parsed order details.
+ * @param {*} orderDetail - Serialized or parsed order details.
  * @returns {*} Parsed order details.
  */
 function parseOrderDetail(orderDetail) {
@@ -55,7 +55,7 @@ function parseOrderDetail(orderDetail) {
  * Displays the individual products and quantities in an order.
  *
  * @param {Object} props
- * @param {string|Object} props.orderDetail - Stored order detail data.
+ * @param {*} props.orderDetail - Stored order detail data.
  * @returns {JSX.Element} The order detail list.
  */
 function OrderDetails({orderDetail}) {

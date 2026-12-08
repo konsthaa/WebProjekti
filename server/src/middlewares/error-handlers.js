@@ -14,16 +14,14 @@ const notFoundHandler = (req, res, next) => {
 };
 
 /**
- * Custom default middleware for handling errors
- */
-/**
- * Serializes application and validation errors as the standard API error shape.
+ * Logs server errors and serializes errors as the standard API response shape.
  *
  * @param {Error} err - Error passed through Express middleware.
  * @param {Request} req - Request that caused the error.
  * @param {Response} res - API response.
  * @param {NextFunction} _next - Express continuation callback.
  * @returns {void}
+ * @remarks Errors without an explicit status return a generic message for 5xx responses.
  */
 const errorHandler = (err, req, res, _next) => {
   const status = err.status || 500;
@@ -37,10 +35,7 @@ const errorHandler = (err, req, res, _next) => {
 };
 
 /**
- * Collects express-validator errors and forwards them as one 400 error
- */
-/**
- * Forwards express-validator errors to the shared error handler.
+ * Collects express-validator errors and forwards them as one 400 error.
  *
  * @param {Request} req - Request containing validation results.
  * @param {Response} res - API response.
