@@ -41,7 +41,7 @@ function Header({cartCount = 0}) {
         </Link>
 
         <nav
-          aria-label="Päänavigaatio"
+          aria-label="MainNavigation"
           className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 md:order-none md:w-auto md:flex-nowrap md:gap-5"
         >
           <Link className={headerLinkClass} to="/restaurant">
