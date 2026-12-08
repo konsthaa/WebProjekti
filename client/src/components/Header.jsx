@@ -1,12 +1,17 @@
 import {useEffect, useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, NavLink} from 'react-router-dom';
 import SignInMenu from './SignInMenu';
 import {supabase} from '../lib/supabaseClient';
 
 function Header({cartCount = 0}) {
   const [session, setSession] = useState(null);
-  const headerLinkClass =
-    'text-ink/90 underline-offset-4 hover:text-ink hover:underline focus-visible:underline';
+  // NavLink adds aria-current="page" to the active link by itself
+  const navLinkClass = ({isActive}) =>
+    `underline-offset-8 transition-colors hover:text-ink hover:underline focus-visible:underline ${
+      isActive
+        ? 'font-semibold text-ink underline decoration-accent decoration-2'
+        : 'text-ink/80'
+    }`;
 
   useEffect(() => {
     let mounted = true;
@@ -44,22 +49,22 @@ function Header({cartCount = 0}) {
           aria-label="MainNavigation"
           className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 md:order-none md:w-auto md:flex-nowrap md:gap-5"
         >
-          <Link className={headerLinkClass} to="/restaurant">
+          <NavLink className={navLinkClass} to="/restaurant">
             Info
-          </Link>
-          <Link className={headerLinkClass} to="/menu">
+          </NavLink>
+          <NavLink className={navLinkClass} to="/menu">
             Menu
-          </Link>
-          <Link className={headerLinkClass} to="/lunch-menu">
+          </NavLink>
+          <NavLink className={navLinkClass} to="/lunch-menu">
             Lunch menu
-          </Link>
-          <Link className={headerLinkClass} to="/cart">
+          </NavLink>
+          <NavLink className={navLinkClass} to="/cart">
             {cartCount > 0 ? `Cart (${cartCount})` : 'Cart'}
-          </Link>
+          </NavLink>
           {session?.user && (
-            <Link className={headerLinkClass} to="/orders">
+            <NavLink className={navLinkClass} to="/orders">
               Orders
-            </Link>
+            </NavLink>
           )}
         </nav>
 
