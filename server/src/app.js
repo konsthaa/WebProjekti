@@ -10,6 +10,11 @@ const port = Number(process.env.PORT) || 3000;
 
 const app = express();
 
+/**
+ * Starts the Express API and serves the production frontend build.
+ *
+ * @module server
+ */
 // needed for reading request body in JSON format
 app.use(express.json());
 

@@ -11,6 +11,11 @@ import {authenticateToken} from '../../middlewares/authentication.js';
 import {authorizeAdmin} from '../../middlewares/authorization.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 
+/**
+ * Public product reads and administrator-only product management endpoints.
+ *
+ * @module product-router
+ */
 const productRouter = express.Router();
 
 const isNonEmptyObject = (value) =>

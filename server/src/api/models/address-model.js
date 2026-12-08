@@ -13,6 +13,13 @@ const pickFields = (source) =>
     ]),
   );
 
+/**
+ * Lists active addresses belonging to a user.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} userId - Owner's profile ID.
+ * @returns {Promise<Array<Object>>} Matching address records.
+ */
 const listAddressesByUserId = async (client, userId) => {
   const {data, error} = await client
     .from(TABLE)
@@ -25,6 +32,14 @@ const listAddressesByUserId = async (client, userId) => {
   return data;
 };
 
+/**
+ * Finds an active address if it belongs to the specified user.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} userId - Owner's profile ID.
+ * @param {string|number} id - Address ID.
+ * @returns {Promise<Object|null>} Address record, or null if not found.
+ */
 const findAddressByIdForUser = async (client, userId, id) => {
   const {data, error} = await client
     .from(TABLE)
@@ -38,6 +53,13 @@ const findAddressByIdForUser = async (client, userId, id) => {
   return data;
 };
 
+/**
+ * Finds an address by ID if it is visible to the supplied database client.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} id - Address ID.
+ * @returns {Promise<Object|null>} Address record, or null if not found.
+ */
 const findAddressById = async (client, id) => {
   const {data, error} = await client
     .from(TABLE)
@@ -49,6 +71,14 @@ const findAddressById = async (client, id) => {
   return data;
 };
 
+/**
+ * Creates an address owned by a user.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} userId - Owner's profile ID.
+ * @param {Object} address - Address fields to save.
+ * @returns {Promise<Object>} The inserted address record.
+ */
 const addAddress = async (client, userId, address) => {
   const {data, error} = await client
     .from(TABLE)
@@ -60,6 +90,15 @@ const addAddress = async (client, userId, address) => {
   return data;
 };
 
+/**
+ * Updates an address owned by a user.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} userId - Owner's profile ID.
+ * @param {string|number} id - Address ID.
+ * @param {Object} address - Fields to update.
+ * @returns {Promise<Object|null>} Updated address, or null if not found.
+ */
 const modifyAddress = async (client, userId, id, address) => {
   const {data, error} = await client
     .from(TABLE)
@@ -73,6 +112,15 @@ const modifyAddress = async (client, userId, id, address) => {
   return data;
 };
 
+/**
+ * Deactivates an address owned by a user without deleting its record.
+ *
+ * @param {SupabaseClient} client - Database client.
+ * @param {string|number} userId - Owner's profile ID.
+ * @param {string|number} id - Address ID.
+ * @returns {Promise<Object|null>} Object containing the deactivated address ID,
+ *   or null if no active address was found.
+ */
 const deactivateAddress = async (client, userId, id) => {
   const {data, error} = await client
     .from(TABLE)

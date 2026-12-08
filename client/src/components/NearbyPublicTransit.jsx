@@ -1,6 +1,11 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
 
+/**
+ * Displays public transit line names near the restaurant.
+ *
+ * @returns {JSX.Element} Nearby public transit information.
+ */
 function NearbyPublicTransit() {
   const [lines, setLines] = useState(null);
   const [error, setError] = useState('');

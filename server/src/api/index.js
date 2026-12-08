@@ -6,6 +6,11 @@ import openingHoursRouter from './routes/opening-hours-router.js';
 import addressRouter from './routes/address-router.js';
 import publicTransitRouter from './routes/public-transit-router.js';
 
+/**
+ * API v1 resource router. Mounted under `/api/v1` by the server application.
+ *
+ * @module api
+ */
 const router = express.Router();
 
 router.get('/health', (req, res) => {

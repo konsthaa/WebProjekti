@@ -9,6 +9,11 @@ import {
 import {authenticateToken} from '../../middlewares/authentication.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 
+/**
+ * Address endpoints. Read and write operations are scoped to the authenticated user.
+ *
+ * @module address-router
+ */
 const addressRouter = express.Router();
 
 const idParam = param('id').isInt({min: 1}).toInt();

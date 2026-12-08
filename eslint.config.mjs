@@ -3,7 +3,7 @@ import globals from 'globals';
 import {defineConfig, globalIgnores} from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['client/dist', 'node_modules']),
+  globalIgnores(['client/dist', 'docs', 'node_modules']),
   {
     files: ['**/*.{js,mjs,cjs}'],
     plugins: {js},

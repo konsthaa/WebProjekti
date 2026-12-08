@@ -2,6 +2,11 @@ import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
 
+/**
+ * Renders sign-in and account actions for the current authentication state.
+ *
+ * @returns {JSX.Element} The sign-in menu.
+ */
 function SignInMenu() {
   const [session, setSession] = useState(null);
   const [role, setRole] = useState(null);

@@ -1,5 +1,10 @@
 import {Link} from 'react-router-dom';
 
+/**
+ * Renders the home page and its featured restaurant content.
+ *
+ * @returns {JSX.Element} The home page.
+ */
 function Home() {
   return (
     <main className="space-y-12">

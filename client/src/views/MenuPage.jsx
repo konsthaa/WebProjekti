@@ -2,6 +2,13 @@ import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
 import AdminProducts from '../components/AdminProducts';
 
+/**
+ * Displays the product menu and lets visitors add products to their cart.
+ *
+ * @param {Object} props
+ * @param {Function} props.addToCart - Adds a product to the shared cart.
+ * @returns {JSX.Element} The menu page.
+ */
 function MenuPage({addToCart}) {
   const [products, setProducts] = useState([]);
   const [quantities, setQuantities] = useState({});

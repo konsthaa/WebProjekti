@@ -1,0 +1,12 @@
+{
+  "source": {
+    "include": ["client/src", "server/src"],
+    "includePattern": ".+\\.jsx?$",
+    "excludePattern": "(^|[\\\\/])node_modules([\\\\/]|$)"
+  },
+  "opts": {
+    "destination": "./docs",
+    "recurse": true,
+    "readme": "README.md"
+  }
+}

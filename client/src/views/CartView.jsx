@@ -11,6 +11,17 @@ const EMPTY_ADDRESS = {
   country: '',
 };
 
+/**
+ * Shows the shopping cart and submits dine-in or delivery orders.
+ *
+ * @param {Object} props
+ * @param {Array<Object>} [props.cart=[]] - Cart entries with product and quantity.
+ * @param {Function} props.updateQuantity - Updates a cart item's quantity.
+ * @param {Function} props.removeFromCart - Removes a product from the cart.
+ * @param {Function} props.clearCart - Empties the cart after a successful order.
+ * @param {string} [props.token] - Optional Supabase access token.
+ * @returns {JSX.Element} The cart and checkout form.
+ */
 const CartView = ({
   cart = [],
   updateQuantity,

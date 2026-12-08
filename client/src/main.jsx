@@ -4,6 +4,11 @@ import {BrowserRouter} from 'react-router-dom';
 import App from './App.jsx';
 import './index.css';
 
+/**
+ * Mounts the React application and browser router into the page root element.
+ *
+ * @module client-entry
+ */
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
