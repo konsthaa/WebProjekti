@@ -8,8 +8,25 @@ function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-accent/10 blur-3xl"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 md:block"
+        >
+          <img
+            src="/pizzamies-clean.webp"
+            alt=""
+            className="h-full w-full object-cover object-top opacity-75"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 65%, black 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 65%, black 100%)',
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-surface/70 via-surface/10 to-transparent" />
+        </div>
 
-        <div className="relative max-w-2xl">
+        <div className="relative z-10 max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">
             RaffiAla · Vantaa
           </p>
@@ -55,9 +72,7 @@ function Home() {
             className="rounded-2xl border border-ink/15 bg-surface p-6 hover:border-accent"
           >
             <h3 className="text-lg font-semibold text-ink">Today's lunch</h3>
-            <p className="mt-2 text-ink/70">
-              Check today's lunch specials.
-            </p>
+            <p className="mt-2 text-ink/70">Check today's lunch specials.</p>
           </Link>
 
           <Link
