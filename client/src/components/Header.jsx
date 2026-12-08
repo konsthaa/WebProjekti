@@ -30,8 +30,8 @@ function Header({cartCount = 0}) {
   }, []);
 
   return (
-    <header className="mb-8 w-full border-b border-ink/15 bg-surface shadow-xs">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:flex-nowrap md:px-6">
+    <header className="mb-8 w-full px-4 pt-4 md:px-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border border-ink/15 bg-surface px-4 py-4 shadow-xs md:flex-nowrap md:px-6">
         <Link
           to="/"
           aria-label="RaffiAla home"
@@ -40,7 +40,10 @@ function Header({cartCount = 0}) {
           RaffiAla
         </Link>
 
-        <nav aria-label="Päänavigaatio" className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 md:order-none md:w-auto md:flex-nowrap md:gap-5">
+        <nav
+          aria-label="Päänavigaatio"
+          className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 md:order-none md:w-auto md:flex-nowrap md:gap-5"
+        >
           <Link className={headerLinkClass} to="/restaurant">
             Info
           </Link>
