@@ -6,6 +6,14 @@ import {httpError} from '../utils/http-error.js';
  * Adds res.locals.user (Supabase user) and res.locals.supabase
  * (client that acts as that user).
  */
+/**
+ * Verifies the bearer token and attaches the user's Supabase client/profile.
+ *
+ * @param {Request} req - Incoming request.
+ * @param {Response} res - Response used to store auth context.
+ * @param {NextFunction} next - Express continuation callback.
+ * @returns {Promise<void>}
+ */
 const authenticateToken = async (req, res, next) => {
   const authHeader = req.headers.authorization;
   const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;

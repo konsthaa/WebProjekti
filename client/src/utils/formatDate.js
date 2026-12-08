@@ -6,6 +6,12 @@ const dayFormatter = new Intl.DateTimeFormat('en-GB', {
 
 // "2026-12-07" -> "Monday 7 December", with Today/Tomorrow in front.
 // Unknown formats are returned unchanged.
+/**
+ * Formats a date value for display using the app's date locale.
+ *
+ * @param {string|Date} date - Date value to format.
+ * @returns {string} The formatted date.
+ */
 function formatDate(date) {
   const day = new Date(`${date}T00:00:00`);
   if (Number.isNaN(day.getTime())) return date;

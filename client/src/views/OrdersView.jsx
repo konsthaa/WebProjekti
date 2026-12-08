@@ -15,6 +15,13 @@ const ORDER_CATEGORIES = [...ORDER_STATUSES, 'Cancelled'];
 const HIDDEN_ORDER_STATUSES = new Set(['Completed', 'Cancelled']);
 const ORDER_POLL_INTERVAL_MS = 30_000;
 
+/**
+ * Sorts two orders by their creation date, newest first.
+ *
+ * @param {Object} firstOrder - First order to compare.
+ * @param {Object} secondOrder - Second order to compare.
+ * @returns {number} A sort-order value.
+ */
 function compareNewestFirst(firstOrder, secondOrder) {
   const firstDate = new Date(firstOrder.date).getTime();
   const secondDate = new Date(secondOrder.date).getTime();
@@ -28,6 +35,12 @@ function compareNewestFirst(firstOrder, secondOrder) {
   return Number(secondOrder.order_id) - Number(firstOrder.order_id);
 }
 
+/**
+ * Converts stored order details into a displayable value.
+ *
+ * @param {string|Object} orderDetail - Serialized or parsed order details.
+ * @returns {*} Parsed order details.
+ */
 function parseOrderDetail(orderDetail) {
   if (typeof orderDetail !== 'string') return orderDetail;
 
@@ -38,6 +51,13 @@ function parseOrderDetail(orderDetail) {
   }
 }
 
+/**
+ * Displays the individual products and quantities in an order.
+ *
+ * @param {Object} props
+ * @param {string|Object} props.orderDetail - Stored order detail data.
+ * @returns {JSX.Element} The order detail list.
+ */
 function OrderDetails({orderDetail}) {
   const details = parseOrderDetail(orderDetail);
   const items = Array.isArray(details) ? details : details?.items;
@@ -104,6 +124,11 @@ function OrderDetails({orderDetail}) {
   );
 }
 
+/**
+ * Lists the signed-in user's orders and their current statuses.
+ *
+ * @returns {JSX.Element} The orders page.
+ */
 function OrdersView() {
   const [session, setSession] = useState(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);

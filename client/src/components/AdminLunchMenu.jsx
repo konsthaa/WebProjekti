@@ -18,6 +18,14 @@ const labelClassName = 'block text-sm font-medium text-ink/80';
 const buttonClassName =
   'rounded-md border border-ink/20 bg-surface px-3 py-2 font-medium text-ink hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60';
 
+/**
+ * Provides the admin form for adding, editing, and deleting lunch menu items.
+ *
+ * @param {Object} props
+ * @param {Array<Object>} props.items - Lunch menu items available for editing.
+ * @param {Function} props.onChanged - Called after a successful change.
+ * @returns {JSX.Element|null} The admin controls, or nothing for non-admin users.
+ */
 function AdminLunchMenu({items, onChanged}) {
   const [session, setSession] = useState(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);

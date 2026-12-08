@@ -14,6 +14,11 @@ const weekdays = [
   'Sunday',
 ];
 
+/**
+ * Displays restaurant contact details, opening hours, and location.
+ *
+ * @returns {JSX.Element} The restaurant information page.
+ */
 function RestaurantInfoPage() {
   const [openingHours, setOpeningHours] = useState([]);
   const [loading, setLoading] = useState(true);

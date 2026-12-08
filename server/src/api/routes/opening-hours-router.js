@@ -8,6 +8,11 @@ import {authenticateToken} from '../../middlewares/authentication.js';
 import {authorizeAdmin} from '../../middlewares/authorization.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 
+/**
+ * Public opening-hours reads and administrator-only updates.
+ *
+ * @module opening-hours-router
+ */
 const openingHoursRouter = express.Router();
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;

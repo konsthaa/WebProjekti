@@ -10,6 +10,11 @@ import {authenticateToken} from '../../middlewares/authentication.js';
 import {authorizeAdmin} from '../../middlewares/authorization.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 
+/**
+ * Order endpoints for authenticated users and administrators.
+ *
+ * @module order-router
+ */
 const orderRouter = express.Router();
 
 // must match the orders_status_check constraint in the database

@@ -3,6 +3,11 @@ import {fetchData} from '../utils/fetchData';
 import {formatDate} from '../utils/formatDate';
 import AdminLunchMenu from './AdminLunchMenu';
 
+/**
+ * Displays the daily lunch menu.
+ *
+ * @returns {JSX.Element} The lunch menu view.
+ */
 function LunchMenu() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);

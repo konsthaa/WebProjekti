@@ -10,6 +10,11 @@ import OrdersView from './views/OrdersView';
 import AccountSettingsView from './views/AccountSettingsView';
 import {supabase} from './lib/supabaseClient';
 
+/**
+ * Renders the application shell, routes, and shared shopping-cart state.
+ *
+ * @returns {JSX.Element} The application router content.
+ */
 function App() {
   const [cart, setCart] = useState([]);
   const navigate = useNavigate();

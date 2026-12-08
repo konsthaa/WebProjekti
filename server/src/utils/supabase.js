@@ -33,6 +33,12 @@ if (useDevDb) console.log('Using the DEV Supabase database');
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // Client that acts as the signed-in user, so Supabase RLS applies
+/**
+ * Creates a Supabase client scoped to the authenticated user's access token.
+ *
+ * @param {string} accessToken - Supabase bearer token.
+ * @returns {SupabaseClient} User-scoped client.
+ */
 const createUserClient = (accessToken) =>
   createClient(supabaseUrl, supabaseAnonKey, {
     global: {headers: {Authorization: `Bearer ${accessToken}`}},
@@ -48,6 +54,11 @@ const serviceRoleKey = useDevDb
   ? process.env.DEV_SUPABASE_SERVICE_ROLE_KEY
   : process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+/**
+ * Privileged Supabase client for server-side operations that require it.
+ *
+ * @type {SupabaseClient|null}
+ */
 const serviceClient = serviceRoleKey
   ? createClient(supabaseUrl, serviceRoleKey, {
       auth: {

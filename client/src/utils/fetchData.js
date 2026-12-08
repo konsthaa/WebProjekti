@@ -3,8 +3,9 @@
  *
  * @async
  * @param {string} url - the url to fetch data from
- * @param {object} options - fetch options
- * @return {Promise<object>} - the fetched data as a JS object
+ * @param {RequestInit} [options={}] - Fetch API request options.
+ * @returns {Promise<*>} The decoded JSON response.
+ * @throws {Error} If the response has a non-success status.
  */
 const fetchData = async (url, options = {}) => {
   const response = await fetch(url, options);

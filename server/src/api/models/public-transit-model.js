@@ -28,6 +28,12 @@ const query = `
   }
 `;
 
+/**
+ * Fetches nearby transit routes and stops from the Digitransit API.
+ *
+ * @returns {Promise<Array<Object>>} Nearby public transit data.
+ * @throws {Error} If the external transit API request fails.
+ */
 const getNearbyPublicTransit = async () => {
   const apiKey = process.env.DIGITRANSIT_DEVELOPER_API;
   if (!apiKey) {

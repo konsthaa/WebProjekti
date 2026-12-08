@@ -16,6 +16,11 @@ const restaurantIcon = L.icon({
   shadowSize: [41, 41],
 });
 
+/**
+ * Displays the restaurant's location on an interactive map.
+ *
+ * @returns {JSX.Element} The restaurant map.
+ */
 function RestaurantMap() {
   return (
     <MapContainer

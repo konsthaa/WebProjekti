@@ -10,6 +10,11 @@ import {authenticateToken} from '../../middlewares/authentication.js';
 import {authorizeAdmin} from '../../middlewares/authorization.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 
+/**
+ * Public lunch-menu reads and administrator-only write endpoints.
+ *
+ * @module lunch-menu-router
+ */
 const lunchMenuRouter = express.Router();
 
 const diets = ['Veg', 'Glut', 'Lacto'];
