@@ -18,7 +18,7 @@ function Home() {
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 md:block"
         >
           <img
-            src="/pizzamies-clean.webp"
+            src="/pizzeria-man.webp"
             alt=""
             className="h-full w-full object-cover object-top opacity-75"
             style={{
