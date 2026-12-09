@@ -111,7 +111,9 @@ function MenuPage({addToCart}) {
           aria-label="Menu categories"
           className="sticky top-0 z-10 mb-6 bg-canvas/95 py-3 backdrop-blur"
         >
-          <ul className="flex gap-2 overflow-x-auto whitespace-nowrap sm:flex-wrap">
+          {/* Scrolls sideways on mobile without a scrollbar; the faded right
+              edge hints that there are more categories */}
+          <ul className="flex gap-2 overflow-x-auto whitespace-nowrap pr-8 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:flex-wrap sm:pr-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((category, index) => (
               <li key={category}>
                 <a
