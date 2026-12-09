@@ -1,5 +1,5 @@
-import {useEffect, useState} from 'react';
-import {Link} from 'react-router-dom';
+import {useEffect, useRef, useState} from 'react';
+import {Link, useLocation} from 'react-router-dom';
 import {supabase} from '../lib/supabaseClient';
 
 /**
@@ -20,6 +20,34 @@ function SignInMenu() {
   const [message, setMessage] = useState('');
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const [newPassword, setNewPassword] = useState('');
+  const detailsRef = useRef(null);
+  const {pathname} = useLocation();
+
+  // Close the dropdown when the user clicks elsewhere or presses Escape
+  useEffect(() => {
+    const closeOnOutsideClick = (event) => {
+      const details = detailsRef.current;
+      if (details?.open && !details.contains(event.target)) {
+        details.open = false;
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape' && detailsRef.current?.open) {
+        detailsRef.current.open = false;
+      }
+    };
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
+
+  // ...and when the page changes
+  useEffect(() => {
+    if (detailsRef.current) detailsRef.current.open = false;
+  }, [pathname]);
 
   useEffect(() => {
     let mounted = true;
@@ -159,7 +187,7 @@ function SignInMenu() {
   }
 
   const menuClassName =
-    'absolute top-full right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-ink/15 bg-surface p-4 text-left text-ink shadow-lg';
+    'absolute top-full right-0 left-0 z-20 mt-2 rounded-xl md:left-auto md:w-96 border border-ink/15 bg-surface p-4 text-left text-ink shadow-lg';
 
   const fieldClassName = 'grid gap-1 text-sm font-medium text-ink/80';
 
@@ -222,8 +250,8 @@ function SignInMenu() {
           : 'Loading role…';
 
     return (
-      <details className="relative">
-        <summary className="cursor-pointer list-none rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
+      <details ref={detailsRef}>
+        <summary className="block max-w-[9rem] cursor-pointer list-none truncate rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface md:max-w-none">
           {session.user.email} ▾
         </summary>
 
@@ -264,7 +292,7 @@ function SignInMenu() {
   }
 
   return (
-    <details className="relative">
+    <details ref={detailsRef}>
       <summary className="cursor-pointer list-none rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
         Sign in / Register ▾
       </summary>
