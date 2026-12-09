@@ -66,7 +66,7 @@ function Home() {
           >
             <h3 className="text-lg font-semibold text-ink">Menu</h3>
             <p className="mt-2 text-ink/70">
-              Browse our selection and choose your favorite.
+              Pizza and more, made fresh. Browse the full menu and order online.
             </p>
           </Link>
 
@@ -74,17 +74,17 @@ function Home() {
             to="/lunch-menu"
             className="rounded-2xl border border-ink/15 bg-surface p-6 hover:border-accent"
           >
-            <h3 className="text-lg font-semibold text-ink">Today's lunch</h3>
-            <p className="mt-2 text-ink/70">Check today's lunch specials.</p>
+            <h3 className="text-lg font-semibold text-ink">This week's lunch</h3>
+            <p className="mt-2 text-ink/70">Hot dishes, salad buffet, coffee and tea. See what is served this week.</p>
           </Link>
 
           <Link
             to="/restaurant"
             className="rounded-2xl border border-ink/15 bg-surface p-6 hover:border-accent"
           >
-            <h3 className="text-lg font-semibold text-ink">Restaurant</h3>
+            <h3 className="text-lg font-semibold text-ink">Visit us</h3>
             <p className="mt-2 text-ink/70">
-              See opening hours and contact information.
+              Opening hours, address and how to find us.
             </p>
           </Link>
         </div>
