@@ -1,5 +1,5 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
-import {supabase} from '../lib/supabaseClient';
+import {fetchData} from '../utils/fetchData';
 import NearbyPublicTransit from '../components/NearbyPublicTransit.jsx';
 
 const RestaurantMap = lazy(() => import('../components/RestaurantMap.jsx'));
@@ -28,17 +28,13 @@ function RestaurantInfoPage() {
     let cancelled = false;
 
     async function loadOpeningHours() {
-      const {data, error} = await supabase
-        .from('RESTAURANT')
-        .select('id, day_of_week, open, close, is_closed')
-        .order('day_of_week', {ascending: true});
-
-      if (cancelled) return;
-
-      if (error) {
-        setErrorMsg(`Opening hours could not be loaded: ${error.message}`);
-      } else {
+      try {
+        const data = await fetchData('/api/v1/opening-hours');
+        if (cancelled) return;
         setOpeningHours(data ?? []);
+      } catch (error) {
+        if (cancelled) return;
+        setErrorMsg(`Opening hours could not be loaded: ${error.message}`);
       }
 
       setLoading(false);
