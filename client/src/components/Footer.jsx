@@ -15,6 +15,7 @@ const linkClassName =
  */
 function Footer() {
   const [hours, setHours] = useState([]);
+  const [hoursFailed, setHoursFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,7 +25,9 @@ function Footer() {
       .then((days) => {
         if (!cancelled) setHours(groupOpeningHours(days));
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) setHoursFailed(true);
+      });
 
     return () => {
       cancelled = true;
@@ -74,8 +77,8 @@ function Footer() {
           </address>
         </div>
 
-        {hours.length > 0 && (
-          <div>
+        {!hoursFailed && (
+          <div className="min-h-32">
             <h2 className={headingClassName}>Opening hours</h2>
             <dl className="space-y-1">
               {hours.map(({label, hours: time}) => (

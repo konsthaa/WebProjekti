@@ -12,9 +12,9 @@ function LunchInfo() {
   return (
     <section aria-label="Lunch buffet information" className="mt-10 space-y-6">
       <div className="rounded-xl border border-l-4 border-ink/15 border-l-accent bg-surface p-5">
-        <h3 className="text-xs font-semibold uppercase tracking-widest text-accent">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-accent">
           Included in lunch
-        </h3>
+        </h2>
         <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
           {INCLUDED.map((entry) => (
             <li key={entry} className="flex items-start gap-2 text-ink/90">
