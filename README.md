@@ -1,8 +1,20 @@
-# Ohtu Web – lounasravintola
+# RaffiAla – lounasravintola
 
 Ravintolan verkkosovellus, jossa asiakkaat voivat selata ruokalistaa ja lounaslistaa, tehdä tilauksia sekä hallita käyttäjätiliään ja osoitteitaan. Sovellus näyttää myös ravintolan tiedot, aukioloajat ja lähialueen julkisen liikenteen yhteydet.
 
 Frontend on React-sovellus, joka käyttää Viteä, React Routeria ja Tailwind CSS:ää. Express-palvelin tarjoaa `/api/v1`-rajapinnan ja palvelee tuotantokäytössä myös frontendin buildatun version. Tiedot ja käyttäjätunnistus tallennetaan Supabaseen.
+
+## Kohderyhmä
+
+Sovellus on suunnattu ravintolan nykyisille ja uusille asiakkaille, jotka etsivät tietoa ravintolan tarjonnasta verkosta. Sivusto tarjoaa mahdollisuuden kuljetus- sekä noutotilauksiin, ja palvelee erityisesti lounasasiakkaita jotka haluavat tarkistaa päivän lounaslistan ja aukioloajat nopeasti mobiililaitteella.
+
+## Linkit dokumentaatioon:
+
+[JSDoc](https://koulutehtavat.sugardeth.com/docs/)
+
+[Mockup](https://koulutehtavat.sugardeth.com/docs/mockup.png)
+
+[Sitemap/Wireframe](https://koulutehtavat.sugardeth.com/docs/sitemap.png)
 
 ## Rakenne
 
@@ -63,7 +75,7 @@ JSDoc-dokumentaation voi generoida asennuksen jälkeen komennolla `npm run docs`
 
 ## Hakukoneoptimointi
 
-Frontendin perustiedot ja sosiaalisen median metatiedot ovat tiedostossa `client/index.html`. Tiedosto `client/public/robots.txt` sallii julkisten sivujen indeksoinnin ja rajaa pois tilin, ostoskorin, tilausten ja API:n polut. Aseta mahdollinen canonical-osoite ja sivustokartta vasta, kun julkinen verkkotunnus on tiedossa.
+Frontendin perustiedot ja sosiaalisen median metatiedot ovat tiedostossa `client/index.html`. Tiedosto `client/public/robots.txt` sallii julkisten sivujen indeksoinnin ja rajaa pois tilin, ostoskorin, tilausten ja API:n polut. Canonical-osoite ja sivustokartta asetetaan vasta, kun julkinen verkkotunnus on toteutettu.
 
 ## API
 
