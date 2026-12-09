@@ -285,13 +285,15 @@ function AccountSettingsView() {
   }
 
   if (loading) {
-    return <p className="text-ink/70">Loading account settings…</p>;
+    return (
+      <p className="min-h-[80rem] text-ink/70">Loading account settings…</p>
+    );
   }
 
   if (!session) return <Navigate to="/" replace />;
 
   return (
-    <main className="mx-auto max-w-2xl">
+    <main className="mx-auto min-h-[80rem] max-w-2xl">
       <h1 className="mb-6 text-2xl font-bold text-ink">
         Account Settings
       </h1>

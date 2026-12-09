@@ -57,7 +57,7 @@ function RestaurantInfoPage() {
       </section>
 
       {loading && (
-        <p className="rounded-lg border border-ink/15 p-4 text-ink/70">
+        <p className="min-h-80 rounded-lg border border-ink/15 p-4 text-ink/70">
           Loading opening hours…
         </p>
       )}

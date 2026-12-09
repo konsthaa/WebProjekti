@@ -103,6 +103,9 @@ function MenuPage({addToCart}) {
       />
       {products.length > 0 && <DietLegend />}
 
+      {/* Reserves the space of the legend and category nav while loading */}
+      {loading && <div aria-hidden="true" className="h-[7.5rem]" />}
+
       {categories.length > 1 && (
         <nav
           aria-label="Menu categories"
@@ -125,7 +128,7 @@ function MenuPage({addToCart}) {
 
       <section id="menu">
         {loading ? (
-          <p>Loading menu...</p>
+          <p className="min-h-screen">Loading menu...</p>
         ) : errorMsg ? (
           <p role="alert" className="text-red-300">
             Error: {errorMsg}

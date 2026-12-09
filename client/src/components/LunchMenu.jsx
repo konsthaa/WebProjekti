@@ -76,7 +76,7 @@ function LunchMenu() {
       {hasItems && <DietLegend />}
 
       {loading ? (
-        <p>Loading lunch menu...</p>
+        <p className="min-h-[45rem]">Loading lunch menu...</p>
       ) : errorMsg ? (
         <p role="alert" className="text-red-300">
           Error: {errorMsg}
@@ -85,12 +85,12 @@ function LunchMenu() {
         <p>No lunch menu for this week yet.</p>
       ) : (
         <section>
-          <h3 className="mb-4 text-xl font-semibold text-ink">
+          <h2 className="mb-4 text-xl font-semibold text-ink">
             This week
             <span className="ml-2 text-sm font-normal text-ink/60">
               {formatShortDate(weekDays[0])} – {formatShortDate(weekDays[6])}
             </span>
-          </h3>
+          </h2>
           {/* flex-wrap + justify-center keeps a short last row centered */}
           <div className="flex flex-wrap justify-center gap-4">
             {weekDays.map((date) => (
