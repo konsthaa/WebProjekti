@@ -36,13 +36,11 @@ function Home() {
             RaffiAla · Vantaa
           </p>
           <h1 className="mt-4 text-4xl font-bold leading-tight text-ink sm:text-6xl">
-            Great food,
-            <br />
-            relaxed.
+            Fresh lunch and fired pizza in Vantaa.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink/70">
-            Discover our menu, check today's lunch specials, and find your next
-            favorite dish.
+            Hot dishes and a salad buffet every weekday. Stop by for lunch or
+            order from our menu.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
