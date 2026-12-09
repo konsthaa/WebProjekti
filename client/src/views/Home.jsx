@@ -33,7 +33,7 @@ function Home() {
 
         <div className="relative z-10 max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-            RaffiAla · Vantaa
+            RaffiAla
           </p>
           <h1 className="mt-4 text-4xl font-bold leading-tight text-ink sm:text-6xl">
             Fresh lunch and fired pizza in Vantaa.
