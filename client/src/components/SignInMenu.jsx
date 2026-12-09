@@ -187,7 +187,7 @@ function SignInMenu() {
   }
 
   const menuClassName =
-    'absolute top-full right-0 left-0 z-20 mt-2 rounded-xl md:left-auto md:w-72 border border-ink/15 bg-surface p-4 text-left text-ink shadow-lg';
+    'absolute top-full right-0 left-0 z-20 mt-2 rounded-xl md:left-auto md:w-96 border border-ink/15 bg-surface p-4 text-left text-ink shadow-lg';
 
   const fieldClassName = 'grid gap-1 text-sm font-medium text-ink/80';
 
@@ -250,7 +250,7 @@ function SignInMenu() {
           : 'Loading role…';
 
     return (
-      <details ref={detailsRef} className="md:relative">
+      <details ref={detailsRef}>
         <summary className="block max-w-[9rem] cursor-pointer list-none truncate rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface md:max-w-none">
           {session.user.email} ▾
         </summary>
@@ -292,7 +292,7 @@ function SignInMenu() {
   }
 
   return (
-    <details ref={detailsRef} className="md:relative">
+    <details ref={detailsRef}>
       <summary className="cursor-pointer list-none rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
         Sign in / Register ▾
       </summary>
