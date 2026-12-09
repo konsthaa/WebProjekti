@@ -10,7 +10,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "docs": "jsdoc -c jsdoc.json",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "test:api:readonly": "playwright test --config=playwright.api.config.js"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
   "homepage": "https://github.com/tunturikim/Ohtu-web#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "^6.3.0",
     "concurrently": "^10.0.7",
     "eslint": "^10.13.0",

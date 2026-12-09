@@ -26,6 +26,8 @@ database/
 
 ## Käyttöönotto
 
+Vite edellyttää Node.js-versiota `20.19+` tai `22.12+`.
+
 Asenna riippuvuudet projektin juurihakemistossa:
 
 ```bash
@@ -39,7 +41,7 @@ client/.env.sample  -> client/.env
 server/.env.sample  -> server/.env
 ```
 
-Täytä Supabase-projektin osoite ja avaimet molempiin tiedostoihin. Frontend käyttää Supabasen julkaistavaa avainta. Palvelimen `SUPABASE_SERVICE_ROLE_KEY` on salainen: pidä se vain palvelimen asetuksissa äläkä lisää sitä frontendin asetuksiin tai versionhallintaan. Jos käytät kehitystietokantaa, aseta sekä frontendissä `VITE_USE_DEV_DB=true` että palvelimella `USE_DEV_DB=true` ja täytä vastaavat `VITE_DEV_*`- ja `DEV_*`-arvot.
+Täytä Supabase-projektin osoite ja avaimet molempiin tiedostoihin. Frontend käyttää Supabasen julkaistavaa avainta. Palvelimen `SUPABASE_SERVICE_ROLE_KEY` tarvitaan tilausten luomiseen. Se on salainen: pidä se vain palvelimen asetuksissa äläkä lisää sitä frontendin asetuksiin tai versionhallintaan. Jos käytät kehitystietokantaa, aseta sekä frontendissä `VITE_USE_DEV_DB=true` että palvelimella `USE_DEV_DB=true` ja täytä vastaavat `VITE_DEV_*`- ja `DEV_*`-arvot.
 
 Julkisen liikenteen reitti tarvitsee palvelimen asetuksen `DIGITRANSIT_DEVELOPER_API`.
 
@@ -54,12 +56,24 @@ npm run dev      # Express (http://localhost:3000) ja Vite-kehityspalvelin
 npm run build    # frontendin tuotantobuildi hakemistoon client/dist
 npm start        # Express palvelee API:n ja client/dist:n
 npm run lint     # ESLint
-npm run docs     # JSDoc HTML -dokumentaatio hakemistoon docs
+npm run docs     # JSDoc HTML -dokumentaatio lähdekoodista hakemistoon docs
 ```
 
 Vite välittää kehitystilassa `/api`-pyynnöt Express-palvelimelle. Tuotantokäynnistystä varten suorita ensin `npm run build`. Palvelin käyttää `PORT`-ympäristömuuttujaa, jos se on asetettu; oletusportti on `3000`.
+JSDoc käsittelee frontendin ja palvelimen JavaScript- ja JSX-lähdekoodin; dokumentaation aloitussivu luodaan tiedostoon `docs/index.html`.
 
-JSDoc-dokumentaation voi generoida asennuksen jälkeen komennolla `npm run docs`. Se käsittelee frontendin ja palvelimen JavaScript- ja JSX-lähdekoodin; HTML-aloitussivu luodaan tiedostoon `docs/index.html`.
+## Testit
+
+Playwrightin selaintestit ajetaan komennolla:
+
+```bash
+npx playwright install chromium  # suorita kerran uuden ympäristön alustuksessa
+npm run test:e2e
+```
+
+Testit käynnistävät Viten erillisessä osoitteessa `http://127.0.0.1:4173`. Ne käyttävät kiinteitä vastauksia `/api/v1/products`-rajapinnalle ja Supabase Authin rekisteröitymis- ja kirjautumispyynnöille. Muut API-pyynnöt sekä kaikki muut kuin paikalliselle Vite-palvelimelle osoitetut selainpyynnöt estetään. Näin testit eivät tarvitse Supabase-asetuksia eivätkä muuta tietokannan tai oikeiden käyttäjien tietoja. Rekisteröitymistesti varmistaa käyttöliittymän vahvistusviestin ja vahvistamattoman kirjautumisen virheen; se ei testaa oikean vahvistussähköpostin lähettämistä tai Supabasen toimintaa.
+
+Read-only API-testit ajetaan erikseen komennolla `npm run test:api:readonly`. Ne käynnistävät Express-palvelimen porttiin `3100` ja tekevät vain `GET`-pyyntöjä `/api/v1/health`- ja `/api/v1/products`-reiteille; jälkimmäinen lukee tuotteet kehitystietokannasta. Aseta ensin `DEV_SUPABASE_URL` ja `DEV_SUPABASE_ANON_KEY` tiedostoon `server/.env`. Testikonfiguraatio valitsee kehitystietokannan, estää testin käynnistymisen, jos kehitys- ja tuotantotietokannan projektitunnisteet ovat samat, ja jättää service role -avaimen pois testipalvelimelta. Testit eivät kirjoita tietokantaan. Ne lukevat oikeaa kehitystietokantaa, joten testidatan sisältö voi vaikuttaa palautettuihin riveihin.
 
 ## Hakukoneoptimointi
 
