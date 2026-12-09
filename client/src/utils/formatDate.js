@@ -30,4 +30,51 @@ function formatDate(date) {
   return label;
 }
 
-export {formatDate};
+const weekdayFormatter = new Intl.DateTimeFormat('en-GB', {weekday: 'long'});
+
+const parseDay = (dateKey) => new Date(`${dateKey}T00:00:00`);
+
+// Date -> "2026-12-07" in local time (toISOString would shift the day)
+function toDateKey(day) {
+  const month = String(day.getMonth() + 1).padStart(2, '0');
+  const date = String(day.getDate()).padStart(2, '0');
+  return `${day.getFullYear()}-${month}-${date}`;
+}
+
+// "2026-12-09" -> "Wednesday"
+function formatWeekday(dateKey) {
+  const day = parseDay(dateKey);
+  return Number.isNaN(day.getTime()) ? dateKey : weekdayFormatter.format(day);
+}
+
+// "2026-12-09" -> "9.12."
+function formatShortDate(dateKey) {
+  const day = parseDay(dateKey);
+  if (Number.isNaN(day.getTime())) return dateKey;
+  return `${day.getDate()}.${day.getMonth() + 1}.`;
+}
+
+// Any day -> the Monday of its week, as "2026-12-07"
+function getWeekStartKey(dateKey) {
+  const day = parseDay(dateKey);
+  day.setDate(day.getDate() - ((day.getDay() + 6) % 7));
+  return toDateKey(day);
+}
+
+// Week start -> the seven days of that week, Monday first
+function getWeekDayKeys(weekKey) {
+  return Array.from({length: 7}, (_, offset) => {
+    const day = parseDay(weekKey);
+    day.setDate(day.getDate() + offset);
+    return toDateKey(day);
+  });
+}
+
+export {
+  formatDate,
+  formatShortDate,
+  formatWeekday,
+  getWeekDayKeys,
+  getWeekStartKey,
+  toDateKey,
+};

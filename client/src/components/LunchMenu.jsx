@@ -1,7 +1,15 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
-import {formatDate} from '../utils/formatDate';
+import {
+  formatShortDate,
+  getWeekDayKeys,
+  getWeekStartKey,
+  toDateKey,
+} from '../utils/formatDate';
 import AdminLunchMenu from './AdminLunchMenu';
+import DayCard from './DayCard';
+import {DietLegend} from './DietBadges';
+import LunchInfo from './LunchInfo';
 
 /**
  * Displays the daily lunch menu.
@@ -45,25 +53,18 @@ function LunchMenu() {
     };
   }, [refreshKey]);
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const todayKey = toDateKey(new Date());
+  const thisWeekKey = getWeekStartKey(todayKey);
 
-  const upcomingItems = items
-    .filter((item) => {
-      if (!item.date) return false;
-
-      const itemDate = new Date(`${item.date}T00:00:00`);
-      return !Number.isNaN(itemDate.getTime()) && itemDate >= today;
-    })
-    .sort((a, b) => {
-      return new Date(`${a.date}T00:00:00`) - new Date(`${b.date}T00:00:00`);
-    });
-
-  const groupedItems = upcomingItems.reduce((groups, item) => {
-    if (!groups[item.date]) groups[item.date] = [];
-    groups[item.date].push(item);
-    return groups;
-  }, {});
+  // Only the current week (Monday-Sunday) is shown: date -> dishes
+  const weekDays = getWeekDayKeys(thisWeekKey);
+  const itemsByDate = {};
+  for (const item of items) {
+    if (!weekDays.includes(item.date)) continue;
+    itemsByDate[item.date] ??= [];
+    itemsByDate[item.date].push(item);
+  }
+  const hasItems = Object.keys(itemsByDate).length > 0;
 
   return (
     <main>
@@ -72,6 +73,7 @@ function LunchMenu() {
         items={items}
         onChanged={() => setRefreshKey((current) => current + 1)}
       />
+      {hasItems && <DietLegend />}
 
       {loading ? (
         <p>Loading lunch menu...</p>
@@ -79,83 +81,36 @@ function LunchMenu() {
         <p role="alert" className="text-red-300">
           Error: {errorMsg}
         </p>
-      ) : upcomingItems.length === 0 ? (
-        <p>No upcoming lunch menu items found.</p>
+      ) : !hasItems ? (
+        <p>No lunch menu for this week yet.</p>
       ) : (
-        Object.entries(groupedItems).map(([date, dateItems]) => (
-          <section key={date}>
-            <h3>{formatDate(date)}</h3>
-            <ul style={{listStyle: 'none', padding: 0}}>
-              {dateItems.map((item) => (
-                <li
-                  key={item.product_id}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem',
-                    border: '1px solid rgba(251, 246, 238, 0.18)',
-                    backgroundColor: 'var(--color-surface)',
-                    borderRadius: '8px',
-                    padding: '1.25rem',
-                    marginBottom: '1rem',
-                  }}
-                >
-                  <div style={{flex: 1, minWidth: 0}}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'baseline',
-                        gap: '0.75rem',
-                      }}
-                    >
-                      <strong>{item.name}</strong>
-                      <strong>{Number(item.price).toFixed(2)} €</strong>
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: '0.9rem',
-                        color: 'rgba(251, 246, 238, 0.72)',
-                      }}
-                    >
-                      {item.category || 'Other'}
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: '0.9rem',
-                        color: 'rgba(251, 246, 238, 0.72)',
-                        marginTop: '0.35rem',
-                      }}
-                    >
-                      <strong>Dietary:</strong> Vegetarian:{' '}
-                      {item.Veg ? 'Yes' : 'No'} | Gluten-free:{' '}
-                      {item.Glut ? 'Yes' : 'No'} | Lactose-free:{' '}
-                      {item.Lacto ? 'Yes' : 'No'}
-                    </div>
-                  </div>
-
-                  {(item.image_url || item['image url']) && (
-                    <img
-                      src={item.image_url || item['image url']}
-                      alt={item.name}
-                      style={{
-                        width: '140px',
-                        height: '110px',
-                        objectFit: 'cover',
-                        borderRadius: '6px',
-                        flexShrink: 0,
-                      }}
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
+        <section>
+          <h3 className="mb-4 text-xl font-semibold text-ink">
+            This week
+            <span className="ml-2 text-sm font-normal text-ink/60">
+              {formatShortDate(weekDays[0])} – {formatShortDate(weekDays[6])}
+            </span>
+          </h3>
+          {/* flex-wrap + justify-center keeps a short last row centered */}
+          <div className="flex flex-wrap justify-center gap-4">
+            {weekDays.map((date) => (
+              <div
+                key={date}
+                className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+              >
+                <DayCard
+                  date={date}
+                  items={itemsByDate[date] ?? []}
+                  isToday={date === todayKey}
+                  isPast={date < todayKey}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
       )}
+
+      {!loading && !errorMsg && <LunchInfo />}
     </main>
   );
 }
