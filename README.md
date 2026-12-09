@@ -73,6 +73,10 @@ Vite välittää kehitystilassa `/api`-pyynnöt Express-palvelimelle. Tuotantok�
 
 JSDoc-dokumentaation voi generoida asennuksen jälkeen komennolla `npm run docs`. Se käsittelee frontendin ja palvelimen JavaScript- ja JSX-lähdekoodin; HTML-aloitussivu luodaan tiedostoon `docs/index.html`.
 
+## Julkaisu
+
+Sovellus on julkaistu Azureen osoitteeseen <https://ryhma2.swedencentral.cloudapp.azure.com/>.
+
 ## Hakukoneoptimointi
 
 Frontendin perustiedot ja sosiaalisen median metatiedot ovat tiedostossa `client/index.html`. Tiedosto `client/public/robots.txt` sallii julkisten sivujen indeksoinnin ja rajaa pois tilin, ostoskorin, tilausten ja API:n polut. Canonical-osoite ja sivustokartta asetetaan vasta, kun julkinen verkkotunnus on toteutettu.
