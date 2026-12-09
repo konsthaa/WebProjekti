@@ -159,7 +159,7 @@ const CartView = ({
   if (cart.length === 0) {
     return (
       <div className="mx-auto max-w-2xl p-6 text-center">
-        <h1 className="mb-4 text-2xl font-bold">Cart</h1>
+        <h1 className="mb-4 text-3xl font-bold text-ink">Cart</h1>
         {statusMessage && (
           <p
             className={`mb-4 font-medium ${
@@ -180,7 +180,7 @@ const CartView = ({
   return (
     <form onSubmit={handlePlaceOrder} className="mx-auto max-w-2xl p-6">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Cart</h1>
+        <h1 className="text-3xl font-bold text-ink">Cart</h1>
         <Link to="/" className="text-sm underline">
           ← Add more items
         </Link>
@@ -205,7 +205,7 @@ const CartView = ({
                 onClick={() =>
                   updateQuantity(item.product.product_id, item.quantity - 1)
                 }
-                className="rounded border px-2 py-1"
+                className="h-8 w-8 cursor-pointer rounded-lg border border-ink/20 text-ink transition-colors hover:border-accent"
               >
                 -
               </button>
@@ -215,7 +215,7 @@ const CartView = ({
                 onClick={() =>
                   updateQuantity(item.product.product_id, item.quantity + 1)
                 }
-                className="rounded border px-2 py-1"
+                className="h-8 w-8 cursor-pointer rounded-lg border border-ink/20 text-ink transition-colors hover:border-accent"
               >
                 +
               </button>
@@ -240,7 +240,7 @@ const CartView = ({
         <legend className="mb-3 text-lg font-semibold">Order method</legend>
         <label className="flex items-center gap-2 text-sm text-ink/80">
           <input
-            type="radio"
+            type="radio" className="accent-accent"
             name="order-method"
             value="Eat In"
             checked={method === 'Eat In'}
@@ -251,7 +251,7 @@ const CartView = ({
         </label>
         <label className="flex items-center gap-2 text-sm text-ink/80">
           <input
-            type="radio"
+            type="radio" className="accent-accent"
             name="order-method"
             value="Delivery"
             checked={method === 'Delivery'}
@@ -279,7 +279,7 @@ const CartView = ({
               className="flex items-start gap-2 text-sm text-ink/80"
             >
               <input
-                type="radio"
+                type="radio" className="accent-accent"
                 name="delivery-address"
                 value={address.id}
                 checked={selectedAddressId === String(address.id)}
@@ -294,7 +294,7 @@ const CartView = ({
           ))}
           <label className="flex items-center gap-2 text-sm text-ink/80">
             <input
-              type="radio"
+              type="radio" className="accent-accent"
               name="delivery-address"
               value="new"
               checked={selectedAddressId === 'new'}

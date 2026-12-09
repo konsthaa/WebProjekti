@@ -68,7 +68,7 @@ function LunchMenu() {
 
   return (
     <main>
-      <h2>Lunch menu</h2>
+      <h1 className="mb-6 text-3xl font-bold text-ink">Lunch menu</h1>
       <AdminLunchMenu
         items={items}
         onChanged={() => setRefreshKey((current) => current + 1)}

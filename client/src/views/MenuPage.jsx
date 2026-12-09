@@ -97,6 +97,7 @@ function MenuPage({addToCart}) {
 
   return (
     <main>
+      <h1 className="mb-6 text-3xl font-bold text-ink">Menu</h1>
       <AdminProducts
         onChanged={() => setRefreshKey((current) => current + 1)}
       />

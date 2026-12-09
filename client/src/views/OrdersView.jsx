@@ -378,7 +378,7 @@ function OrdersView() {
   if (!sessionLoaded || loading) {
     return (
       <main className="mx-auto max-w-3xl p-6">
-        <h1 className="mb-4 text-2xl font-bold">Orders</h1>
+        <h1 className="mb-4 text-3xl font-bold text-ink">Orders</h1>
         <p>Loading orders...</p>
       </main>
     );
@@ -391,7 +391,7 @@ function OrdersView() {
   return (
     <main className="mx-auto max-w-3xl p-6">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold">Orders</h1>
+        <h1 className="text-3xl font-bold text-ink">Orders</h1>
         <div className="flex flex-col items-end gap-1">
           <p className="text-sm text-ink/70">
             {autoUpdate
