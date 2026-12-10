@@ -8,8 +8,10 @@ import {getNearbyPublicTransit} from '../models/public-transit-model.js';
  * @returns {Promise<void>}
  */
 const getNearbyPublicTransitLines = async (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  res.json(await getNearbyPublicTransit());
+  const lines = await getNearbyPublicTransit();
+  // Set only on success, so error responses are never cached
+  res.set('Cache-Control', 'public, max-age=600');
+  res.json(lines);
 };
 
 export {getNearbyPublicTransitLines};

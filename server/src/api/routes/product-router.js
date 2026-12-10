@@ -24,11 +24,6 @@ const isNonEmptyObject = (value) =>
   !Array.isArray(value) &&
   Object.keys(value).length > 0;
 
-const validateProduct = [
-  body().custom(isNonEmptyObject).withMessage('Provide a non-empty product'),
-  validationErrors,
-];
-
 const editableFields = new Set([
   'name',
   'description',
@@ -40,6 +35,28 @@ const editableFields = new Set([
   'image_url',
   'active',
 ]);
+
+// Same field rules as the update, but name, price and category are required
+// and no other fields are accepted
+const validateProduct = [
+  body()
+    .custom(
+      (value) =>
+        isNonEmptyObject(value) &&
+        Object.keys(value).every((field) => editableFields.has(field)),
+    )
+    .withMessage('Provide valid product fields'),
+  body('name').isString().trim().notEmpty(),
+  body('description').optional().isString().trim(),
+  body('price').isFloat({min: 0}).toFloat(),
+  body('category').isString().trim().notEmpty(),
+  body('veg').optional().isBoolean({strict: true}),
+  body('glut').optional().isBoolean({strict: true}),
+  body('lacto').optional().isBoolean({strict: true}),
+  body('image_url').optional().isString().trim(),
+  body('active').optional().isBoolean({strict: true}),
+  validationErrors,
+];
 
 const validateProductUpdate = [
   body()

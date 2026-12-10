@@ -58,7 +58,7 @@ const addLunchMenuItem = async (client, item) => {
   // 23505 = PostgreSQL unique_violation
   if (error?.code === '23505') {
     const duplicate = new Error(
-      'A lunch menu item with this product_id exists',
+      'This lunch menu item already exists',
     );
     duplicate.status = 409;
     throw duplicate;

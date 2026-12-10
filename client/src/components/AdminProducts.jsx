@@ -52,6 +52,7 @@ function AdminProducts({onChanged}) {
   const [productsLoading, setProductsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [selectedId, setSelectedId] = useState('');
+  const [isCreating, setIsCreating] = useState(false);
   const [form, setForm] = useState(emptyProduct);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -148,6 +149,7 @@ function AdminProducts({onChanged}) {
   function selectProduct(id) {
     const product = products.find((entry) => String(entry.product_id) === id);
     setSelectedId(id);
+    setIsCreating(false);
     setForm(
       product
         ? {
@@ -223,8 +225,58 @@ function AdminProducts({onChanged}) {
     }
   }
 
+  function startCreating() {
+    setIsCreating(true);
+    setSelectedId('');
+    setForm(emptyProduct);
+    setError('');
+    setMessage('');
+  }
+
+  async function createProduct() {
+    setError('');
+    setMessage('');
+    setSaving(true);
+
+    try {
+      const token = await getAdminAccessToken();
+      const {image_url: imageUrl, ...rest} = form;
+      const newProduct = await fetchData('/api/v1/products', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        // An empty image URL is left out instead of saved as an empty string
+        body: JSON.stringify({
+          ...rest,
+          price: Number(form.price),
+          ...(imageUrl.trim() ? {image_url: imageUrl.trim()} : {}),
+        }),
+      });
+
+      setProducts((current) => [...current, newProduct]);
+      setIsCreating(false);
+      setSelectedId(String(newProduct.product_id));
+      setMessage('Product added.');
+      onChanged();
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'Could not add product.',
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
   function submitProduct(event) {
     event.preventDefault();
+    if (isCreating) {
+      createProduct();
+      return;
+    }
     saveProduct({...form, price: Number(form.price)}, 'Product updated.');
   }
 
@@ -283,52 +335,69 @@ function AdminProducts({onChanged}) {
 
             {productsLoading ? (
               <p>Loading products...</p>
-            ) : products.length === 0 ? (
-              <p>No products found.</p>
             ) : (
               <>
-                <label className={labelClassName}>
-                  Product
-                  <select
-                    className={fieldClassName}
-                    value={selectedId}
-                    onChange={(event) => selectProduct(event.target.value)}
-                  >
-                    <option value="">Select a product</option>
-                    {products.map((product) => (
-                      <option key={product.product_id} value={product.product_id}>
-                        {product.name} (#{product.product_id})
-                        {product.active ? '' : ' — inactive'}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                {selectedProduct && (
-                  <>
-                    <div className="mt-4 flex items-center justify-between gap-3">
-                      <p className="text-sm">
-                        Menu status:{' '}
-                        <strong>
-                          {selectedProduct.active ? 'Active' : 'Inactive'}
-                        </strong>
-                      </p>
-                      <button
-                        className={buttonClassName}
-                        type="button"
-                        disabled={saving}
-                        onClick={() =>
-                          saveProduct(
-                            {active: !selectedProduct.active},
-                            selectedProduct.active
-                              ? 'Product deactivated.'
-                              : 'Product activated.',
-                          )
-                        }
+                <div className="flex items-end gap-3">
+                  {products.length === 0 ? (
+                    <p className="flex-1">No products found.</p>
+                  ) : (
+                    <label className={`${labelClassName} flex-1`}>
+                      Product
+                      <select
+                        className={fieldClassName}
+                        value={selectedId}
+                        onChange={(event) => selectProduct(event.target.value)}
                       >
-                        {selectedProduct.active ? 'Deactivate' : 'Activate'}
-                      </button>
-                    </div>
+                        <option value="">Select a product</option>
+                        {products.map((product) => (
+                          <option
+                            key={product.product_id}
+                            value={product.product_id}
+                          >
+                            {product.name} (#{product.product_id})
+                            {product.active ? '' : ' — inactive'}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <button
+                    className={buttonClassName}
+                    type="button"
+                    disabled={saving}
+                    onClick={startCreating}
+                  >
+                    New product
+                  </button>
+                </div>
+
+                {(selectedProduct || isCreating) && (
+                  <>
+                    {selectedProduct && (
+                      <div className="mt-4 flex items-center justify-between gap-3">
+                        <p className="text-sm">
+                          Menu status:{' '}
+                          <strong>
+                            {selectedProduct.active ? 'Active' : 'Inactive'}
+                          </strong>
+                        </p>
+                        <button
+                          className={buttonClassName}
+                          type="button"
+                          disabled={saving}
+                          onClick={() =>
+                            saveProduct(
+                              {active: !selectedProduct.active},
+                              selectedProduct.active
+                                ? 'Product deactivated.'
+                                : 'Product activated.',
+                            )
+                          }
+                        >
+                          {selectedProduct.active ? 'Deactivate' : 'Activate'}
+                        </button>
+                      </div>
+                    )}
 
                     <form className="mt-4 space-y-3" onSubmit={submitProduct}>
                       {[
@@ -386,7 +455,11 @@ function AdminProducts({onChanged}) {
                         type="submit"
                         disabled={saving}
                       >
-                        {saving ? 'Saving...' : 'Save changes'}
+                        {saving
+                          ? 'Saving...'
+                          : isCreating
+                            ? 'Add product'
+                            : 'Save changes'}
                       </button>
                     </form>
                   </>

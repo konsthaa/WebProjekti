@@ -34,7 +34,7 @@ const query = `
  * @returns {Promise<{busLines: string[], trainLines: string[]}>} Nearby line names.
  * @throws {Error} If the external transit API request fails.
  */
-const getNearbyPublicTransit = async () => {
+const fetchNearbyPublicTransit = async () => {
   const apiKey = process.env.DIGITRANSIT_DEVELOPER_API;
   if (!apiKey) {
     throw httpError(503, 'Public transit service is not configured');
@@ -80,6 +80,31 @@ const getNearbyPublicTransit = async () => {
     busLines: sortLines(lines.bus),
     trainLines: sortLines(lines.train),
   };
+};
+
+// Lines near the restaurant rarely change, so keep the answer for an hour
+// instead of calling Digitransit on every page view
+const CACHE_MS = 60 * 60 * 1000;
+let cache = null;
+
+/**
+ * Returns the nearby lines from a one-hour cache. If Digitransit fails, the
+ * last known answer is served instead of an error.
+ *
+ * @returns {Promise<{busLines: string[], trainLines: string[]}>} Nearby line names.
+ * @throws {Error} If the request fails and nothing is cached yet.
+ */
+const getNearbyPublicTransit = async () => {
+  if (cache && Date.now() < cache.expires) return cache.data;
+
+  try {
+    const data = await fetchNearbyPublicTransit();
+    cache = {data, expires: Date.now() + CACHE_MS};
+    return data;
+  } catch (error) {
+    if (cache) return cache.data;
+    throw error;
+  }
 };
 
 export {getNearbyPublicTransit};

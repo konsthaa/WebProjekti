@@ -78,7 +78,7 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col font-sans">
       <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 sm:px-6 sm:py-8">
-        <Header cartCount={cartCount} onOpenCart={() => navigate('/cart')} />
+        <Header cartCount={cartCount} />
 
         <Routes>
           <Route path="/" element={<Home />} />

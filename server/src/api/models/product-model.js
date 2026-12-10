@@ -60,9 +60,17 @@ const findProductsByIds = async (client, ids) => {
  * @returns {Promise<Object>} The inserted product record.
  */
 const addProduct = async (client, product) => {
+  // The diet flags are NOT NULL in the database, so default them to false
+  const payload = {
+    veg: false,
+    glut: false,
+    lacto: false,
+    ...product,
+  };
+
   const {data, error} = await client
     .from(TABLE)
-    .insert(product)
+    .insert(payload)
     .select('*')
     .single();
 
