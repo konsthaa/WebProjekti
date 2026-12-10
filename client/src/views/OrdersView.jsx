@@ -376,8 +376,10 @@ function OrdersView() {
   }
 
   if (!sessionLoaded || loading) {
+    // Tall enough to keep the footer below the fold, so it does not jump
+    // down when the order cards replace this placeholder
     return (
-      <main className="mx-auto max-w-3xl p-6">
+      <main className="mx-auto min-h-[80rem] max-w-3xl p-6">
         <h1 className="mb-4 text-3xl font-bold text-ink">Orders</h1>
         <p>Loading orders...</p>
       </main>

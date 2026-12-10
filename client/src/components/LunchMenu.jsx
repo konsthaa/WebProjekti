@@ -68,15 +68,19 @@ function LunchMenu() {
 
   return (
     <main>
-      <h1 className="mb-6 text-3xl font-bold text-ink">Lunch menu</h1>
-      <AdminLunchMenu
-        items={items}
-        onChanged={() => setRefreshKey((current) => current + 1)}
-      />
+      {/* Fixed-height row: the admin button appears after the role loads and
+          must not push the content below it down */}
+      <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold text-ink">Lunch menu</h1>
+        <AdminLunchMenu
+          items={items}
+          onChanged={() => setRefreshKey((current) => current + 1)}
+        />
+      </div>
       {hasItems && <DietLegend />}
 
       {loading ? (
-        <p className="min-h-[30rem]">Loading lunch menu...</p>
+        <p className="min-h-[42rem]">Loading lunch menu...</p>
       ) : errorMsg ? (
         <p role="alert" className="text-red-300">
           Error: {errorMsg}
@@ -106,7 +110,8 @@ function LunchMenu() {
         </section>
       )}
 
-      {!loading && !errorMsg && <LunchInfo />}
+      {/* Static text, so it is shown while the menu loads to avoid a shift */}
+      <LunchInfo />
     </main>
   );
 }
