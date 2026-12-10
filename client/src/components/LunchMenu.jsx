@@ -76,7 +76,7 @@ function LunchMenu() {
       {hasItems && <DietLegend />}
 
       {loading ? (
-        <p className="min-h-[45rem]">Loading lunch menu...</p>
+        <p className="min-h-[30rem]">Loading lunch menu...</p>
       ) : errorMsg ? (
         <p role="alert" className="text-red-300">
           Error: {errorMsg}
@@ -87,24 +87,20 @@ function LunchMenu() {
         <section>
           <h2 className="mb-4 text-xl font-semibold text-ink">
             This week
-            <span className="ml-2 text-sm font-normal text-ink/60">
+            <span className="ml-2 text-sm font-normal text-ink/70">
               {formatShortDate(weekDays[0])} – {formatShortDate(weekDays[6])}
             </span>
           </h2>
-          {/* flex-wrap + justify-center keeps a short last row centered */}
-          <div className="flex flex-wrap justify-center gap-4">
+          {/* One row per day, like a printed menu */}
+          <div className="divide-y divide-ink/15 border-y border-ink/15">
             {weekDays.map((date) => (
-              <div
+              <DayCard
                 key={date}
-                className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
-              >
-                <DayCard
-                  date={date}
-                  items={itemsByDate[date] ?? []}
-                  isToday={date === todayKey}
-                  isPast={date < todayKey}
-                />
-              </div>
+                date={date}
+                items={itemsByDate[date] ?? []}
+                isToday={date === todayKey}
+                isPast={date < todayKey}
+              />
             ))}
           </div>
         </section>

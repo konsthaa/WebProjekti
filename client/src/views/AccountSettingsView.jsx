@@ -7,7 +7,7 @@ const fieldClassName = 'grid gap-1 text-sm font-medium text-ink/80';
 const inputBaseClassName =
   'w-full rounded-lg border px-3 py-2 text-base font-normal focus:border-accent focus:outline-none';
 const editableInputClassName = `${inputBaseClassName} border-ink/20 bg-canvas text-ink`;
-const readOnlyInputClassName = `${inputBaseClassName} cursor-not-allowed border-ink/10 bg-surface text-ink/60`;
+const readOnlyInputClassName = `${inputBaseClassName} cursor-not-allowed border-ink/10 bg-surface text-ink/70`;
 
 /**
  * Displays and updates the signed-in user's profile and saved addresses.

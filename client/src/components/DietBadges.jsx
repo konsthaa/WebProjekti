@@ -35,7 +35,7 @@ function DietLetters({veg, glut, lacto}) {
 
   return (
     <span
-      className="ml-2 whitespace-nowrap text-xs text-ink/60"
+      className="ml-2 whitespace-nowrap text-xs text-ink/70"
       title={active.map((diet) => diet.label).join(', ')}
     >
       <span aria-hidden="true">

@@ -85,7 +85,7 @@ function Footer() {
                 <div key={label} className="flex justify-between gap-4">
                   <dt className="text-ink/80">{label}</dt>
                   <dd
-                    className={time === 'Closed' ? 'text-ink/50' : 'text-ink'}
+                    className={time === 'Closed' ? 'text-ink/65' : 'text-ink'}
                   >
                     {time}
                   </dd>
@@ -96,7 +96,7 @@ function Footer() {
         )}
       </div>
 
-      <div className="border-t border-ink/10 py-4 text-center text-sm text-ink/50">
+      <div className="border-t border-ink/10 py-4 text-center text-sm text-ink/65">
         © {new Date().getFullYear()} RaffiAla
       </div>
     </footer>

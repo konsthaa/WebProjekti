@@ -43,7 +43,7 @@ function NearbyPublicTransit() {
         <div className="space-y-1 text-sm text-ink/80" aria-live="polite">
           <p>Bus lines: {lines.busLines.join(', ') || 'None found'}</p>
           <p>Train lines: {lines.trainLines.join(', ') || 'None found'}</p>
-          <p className="pt-1 text-xs text-ink/60">
+          <p className="pt-1 text-xs text-ink/70">
             Source: HSL open data (CC BY 4.0).
           </p>
         </div>

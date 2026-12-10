@@ -7,6 +7,7 @@
   --color-accent: #d06b42;
   --color-accent-hover: #df7850;
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
 }
 
 @layer base {
@@ -21,6 +22,11 @@
     min-height: 100vh;
     background-color: var(--color-canvas);
     color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
   }
   h2 {
     font-size: 1.5rem;

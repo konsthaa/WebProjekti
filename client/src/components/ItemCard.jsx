@@ -12,7 +12,7 @@ function ItemCard({name, price, category, description, imageUrl, badges, childre
           </span>
         </div>
 
-        {category && <p className="text-sm text-ink/60">{category}</p>}
+        {category && <p className="text-sm text-ink/70">{category}</p>}
         {description && <p className="mt-2 text-ink/80">{description}</p>}
         {badges && <div className="mt-3">{badges}</div>}
         {children && <div className="mt-3">{children}</div>}
