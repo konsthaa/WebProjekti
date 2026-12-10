@@ -252,7 +252,9 @@ function SignInMenu() {
     return (
       <details ref={detailsRef}>
         <summary className="block max-w-[9rem] cursor-pointer list-none truncate rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface md:max-w-none">
-          {session.user.email} ▾
+          {/* Short label on phones so the header fits on one row */}
+          <span className="md:hidden">Account</span>
+          <span className="hidden md:inline">{session.user.email}</span> ▾
         </summary>
 
         <div className={menuClassName}>
@@ -294,7 +296,7 @@ function SignInMenu() {
   return (
     <details ref={detailsRef}>
       <summary className="cursor-pointer list-none rounded-lg border border-ink/15 bg-canvas px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
-        Sign in / Register ▾
+        Sign in<span className="hidden md:inline"> / Register</span> ▾
       </summary>
       <div className={menuClassName}>
         <form onSubmit={handleSubmit} className="space-y-3">
